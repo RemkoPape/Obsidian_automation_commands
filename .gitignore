@@ -1,0 +1,9 @@
+# Obsidian vault privacy: ignore everything by default
+/*
+
+# Keep this ignore file tracked
+!/.gitignore
+
+# Keep AI automation scripts/recipes tracked
+!/.ai-commands/
+!/.ai-commands/**
