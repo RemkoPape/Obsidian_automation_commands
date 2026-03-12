@@ -1,34 +1,55 @@
 # AI Commands System
 
-This folder contains the AI-agnostic command system for your vault.
+This folder contains the AI-agnostic command system for your **Life** vault (Personal Knowledge Management using Zettelkasten methodology).
 
 ## Purpose
-These markdown files act as reusable command recipes that can be followed by whichever AI assistant you are currently using.
+These markdown files act as reusable command recipes that can be followed by any AI assistant (regardless of provider or model). Each command includes:
+- Clear preconditions and constraints
+- Step-by-step procedures
+- Vault-specific rules and safety guidelines
+- Logging requirements
 
 ## Structure
 ```text
 .ai-commands/
-├── vault-context.md      # Shared vault rules and conventions
-├── commands/             # Slash-command recipes
-├── skills/               # Reusable multi-step workflows
-└── agents/               # Space for future specialist agents
+├── README.md             # This file
+├── vault-context.md      # Complete vault rules, philosophy, and conventions
+├── commands/             # Individual slash-command recipes
+├── skills/               # Multi-step workflows (future expansion)
+└── agents/               # Specialist agent definitions (future expansion)
 ```
 
-## Primary Commands
-- `/enrich-note`
-- `/condense-note`
-- `/find-related`
-- `/update-status`
-- `/cite-sources`
-- `/link-existing`
-- `/materialize-stale-links`
+## Available Commands
 
-## Core Rules
-- Prefer links over duplicated content
-- Keep notes atomic
-- Cite new factual content
-- Respect privacy and secret-bearing file exclusions
-- Log real edits to `toolkit/automation-log.md`
+### Atomic Note Enrichment
+- **`/enrich-note`** — Add relevant linked content or missing context to Zettelkasten notes while respecting atomicity constraints
+- **`/condense-note`** — Remove redundancy and restructure lengthy notes into more scannable formats
 
-## Main Context File
-See `vault-context.md` for the vault-wide rules.
+### Note Discovery & Linking
+- **`/find-related`** — Locate related notes in the vault using semantic or tag-based search
+- **`/link-existing`** — Create wikilinks to existing notes instead of duplicating content
+- **`/materialize-stale-links`** — Convert broken wikilinks to working ones or identify orphaned references
+
+### Maintenance & Status
+- **`/cite-sources`** — Ensure new factual content is properly cited to Zotero or Lectures
+- **`/update-status`** — Update Zettelkasten note status (🟥 stub, 🟧 seedling, 🟨 fern, 🟩 completed)
+
+## Core Principles
+1. **Atomic notes**: Keep notes focused on single concepts (ideal: 50–80 lines)
+2. **Link-first**: Prefer wikilinks to existing notes over duplicating content
+3. **Source-backed**: New factual claims must cite [[Zotero]] or [[Lectures]]
+4. **Scannability**: Notes should remain readable in one viewport
+5. **Logging**: All real edits must be logged to `toolkit/automation-log.md`
+6. **Privacy**: Never expose content from Settings, Calendar, or sensitive personal data
+
+## Getting Started
+1. Refer to [`vault-context.md`](vault-context.md) for complete vault rules and philosophy
+2. Open a command file from `commands/` to understand its workflow
+3. Provide context (note title, section, or challenge) when invoking a command
+4. Check `toolkit/automation-log.md` to review automated changes
+
+## Quick Links
+- **Status system:** See `vault-context.md` § Status System
+- **Enrichment rules:** See `vault-context.md` § Atomic Note Rules
+- **Privacy/safety rules:** See `vault-context.md` § Safety and Privacy Rules
+- **Change log:** `toolkit/automation-log.md`
