@@ -1,55 +1,334 @@
-# AI Commands System
+# Life Vault — Knowledge Management System
 
-This folder contains the AI-agnostic command system for your **Life** vault (Personal Knowledge Management using Zettelkasten methodology).
+**Owner:** [redacted]  
+**Last Updated:** March 12, 2026  
+**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar  
+**Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
+**Devices:** Windows PC (primary) · Samsung Galaxy Tab S9 (visual notes) · Android Phone (mobile capture)  
+**Sync:** Syncthing (cross-device vault synchronization)
 
-## Purpose
-These markdown files act as reusable command recipes that can be followed by any AI assistant (regardless of provider or model). Each command includes:
-- Clear preconditions and constraints
-- Step-by-step procedures
-- Vault-specific rules and safety guidelines
-- Logging requirements
+---
 
-## Structure
-```text
-.ai-commands/
-├── README.md             # This file
-├── vault-context.md      # Complete vault rules, philosophy, and conventions
-├── commands/             # Individual slash-command recipes
-├── skills/               # Multi-step workflows (future expansion)
-└── agents/               # Specialist agent definitions (future expansion)
+## Vault Structure
+
+```
+Life/
+│
+├── 0. Map of Content/                    # Central navigation hub
+│   └── Home.md                           # Main dashboard & entry point
+│
+├── 1. Areas Interest MOC/                # Subject & research interest hubs
+│   ├── 1. Areas Interest MOC.md          # Overview note
+│   ├── Global Landform Catalogue.md
+│   ├── Maps around the world.md
+│   ├── Master in Geoscience for Environmental Geosciences...md
+│   ├── MOC - Personal Research.md
+│   ├── MOC - Work.md
+│   ├── Study life.md
+│   └── Smaller MOC/                      # 200+ topical sub-MOCs, including:
+│       ├── Glacial landforms / processes  # Glaciology & cryosphere
+│       ├── Climate change / AR6 / ESMs   # Climate science
+│       ├── Soil, Erosion, Geohazards     # Earth surface processes
+│       ├── Statistics / Mathematics      # Quantitative methods
+│       ├── GIS / Remote sensing          # Spatial data & tools
+│       ├── Investment / Indices          # Personal finance
+│       ├── Dutch politics / Geopolitics  # Political science
+│       ├── Master options & admissions   # Study planning
+│       └── [And many more thematic hubs]
+│
+├── 2. ProjectNotes/                      # Active project documentation
+│   ├── 2. ProjectNotes.md                # Overview note
+│   ├── Main Project Notes/               # Long-running projects:
+│   │   ├── GEO5960 - Master thesis.md    # Active MSc thesis project
+│   │   ├── Drone start-up.md             # Drone geoscience venture
+│   │   ├── Dream Home.md
+│   │   ├── insulating Mom's garden shed.md
+│   │   ├── woodshed Mechtild.md
+│   │   └── Navigating Geopolitical Landscapes.md
+│   ├── MeetingNotes/                     # Calendar event-linked meeting notes
+│   │   ├── Calender event - *.md         # Named by event/meeting topic
+│   │   └── ProjectMeetings.md
+│   ├── Deliverables notes/               # Deadline-linked output tracking
+│   ├── Peerdraft/                        # Collaborative drafts
+│   ├── Tasks/                            # Project-level task lists
+│   └── Thematic notes/                   # Topic deep-dives per project
+│
+├── 3. Permanent notes/                   # Long-term atomic knowledge base
+│   ├── 3. Permanent notes.md             # Overview note
+│   ├── Zettelkasten/                     # 800+ atomic notes, including:
+│   │   ├── Glaciology & cryosphere       # (Glaciers, permafrost, sea ice, ice sheets)
+│   │   ├── Climate science               # (CO2, radiative forcing, CMIP6, tipping points)
+│   │   ├── Soil science & land degradation
+│   │   ├── Geohazards                    # (Landslides, earthquakes, floods)
+│   │   ├── Statistics & mathematics      # (Distributions, tests, functions, calculus)
+│   │   ├── GIS & remote sensing
+│   │   ├── Ecology & biogeochemistry
+│   │   ├── Investing & finance
+│   │   ├── Dutch politics & geopolitics
+│   │   ├── Personal productivity & PKM
+│   │   └── Personal & miscellaneous
+│   ├── Application or Tools/
+│   ├── Art/
+│   ├── Class assignments/
+│   ├── Companies/
+│   ├── Courses/
+│   ├── Events/
+│   ├── Games/
+│   ├── Hikes/
+│   ├── Important locations/
+│   ├── Important people/
+│   ├── Quotes/
+│   ├── Species of Interest/
+│   ├── Vacation planning/
+│   └── Work/
+│
+├── 4. Individual Source/                 # Source material & references
+│   ├── 4. Individual Source.md           # Overview note
+│   ├── Zotero/                           # Scientific literature notes
+│   │   ├── Zot_author_Title_year.md      # Naming convention: one note per paper
+│   │   ├── Zot_author_Title_year/        # Subfolder for detailed annotations
+│   │   └── PDFs/                         # Stored PDF copies
+│   ├── Lectures/                         # Course & lecture notes
+│   ├── Books read/                       # Book summaries & highlights
+│   ├── Fieldwork/                        # Field campaign notes
+│   ├── Omnivore Drop/                    # Web article clippings (via Omnivore)
+│   ├── Podcasts/                         # Podcast notes
+│   ├── Web quick clips/                  # Fast web captures
+│   ├── Quick capture phone/              # Mobile quick-capture inbox
+│   ├── Movie reviews/
+│   ├── Recipes/
+│   ├── RandomSource/
+│   └── Tasks/
+│
+├── 5. Calendar/                          # Time-based organization [PRIVATE]
+│   ├── Google weekly overview.md
+│   ├── Daily/                            # Daily notes (Periodic Notes plugin)
+│   ├── Weekly/                           # Weekly reviews
+│   ├── Monthly/                          # Monthly summaries
+│   ├── Yearly/                           # Year-in-review notes
+│   └── Google Calendar Notes/            # Synced calendar event notes
+│
+├── 6. Excali/                            # Excalidraw visual documents
+│   ├── Field trip notes (visual)         # GEO4140, GEO4410 field trips
+│   ├── Conference presentations          # Geohazards day 2025 etc.
+│   ├── Lab exercises                     # Sea ice, cruise reports
+│   ├── Mind maps                         # Human body, conceptual maps
+│   └── ExcaliBrain Snapshot - Home       # Vault graph / brain snapshot
+│
+├── General Overview of Vault/            # Meta-documentation of the vault system
+├── Obsidian_automation/                  # Automation scripts & workflows
+├── OneNote/                              # Imported or mirrored OneNote content
+├── Random dump folder/                   # Unsorted quick-capture area
+├── Settings/                             # Obsidian config & scripts [PRIVATE]
+├── Storage/                              # Archive & long-term storage
+├── Unsorted/                             # Notes pending processing/filing
+│
+├── toolkit/                              # Automation tools & templates
+│   ├── AI COMMANDS - Quick Reference.md  # Fast reference for AI commands
+│   ├── automation-log.md                 # Log of all AI/automated changes
+│   └── templates/                        # Note templates (Templater)
+│
+└── .ai-commands/                         # AI command system
+    ├── README.md                         # This file
+    ├── vault-context.md                  # Full vault rules & conventions
+    ├── commands/                         # Slash-command recipes
+    ├── skills/                           # Multi-step workflows (future)
+    └── agents/                           # Specialist agents (future)
 ```
 
-## Available Commands
+---
 
-### Atomic Note Enrichment
-- **`/enrich-note`** — Add relevant linked content or missing context to Zettelkasten notes while respecting atomicity constraints
-- **`/condense-note`** — Remove redundancy and restructure lengthy notes into more scannable formats
+## Key Systems & Workflows
 
-### Note Discovery & Linking
-- **`/find-related`** — Locate related notes in the vault using semantic or tag-based search
-- **`/link-existing`** — Create wikilinks to existing notes instead of duplicating content
-- **`/materialize-stale-links`** — Convert broken wikilinks to working ones or identify orphaned references
+### 1. **Zettelkasten (Atomic Knowledge Base)**
+- Located in: `3. Permanent notes/Zettelkasten/`
+- One concept per note (ideally 50–80 lines)
+- Status indicators: 🟥 stub | 🟧 seedling | 🟨 fern | 🟩 completed
+- Extensively cross-linked with wikilinks
+- Tags for organization (e.g., `#ZettleNotes🗄️`, `#PermanentNotes📝`)
 
-### Maintenance & Status
-- **`/cite-sources`** — Ensure new factual content is properly cited to Zotero or Lectures
-- **`/update-status`** — Update Zettelkasten note status (🟥 stub, 🟧 seedling, 🟨 fern, 🟩 completed)
+### 2. **MOC System (Maps of Content)**
+- Located in: `1. Areas Interest MOC/` and scattered throughout
+- High-level navigation hubs for related topics
+- Links to atomic notes and other MOCs
+- Used for research areas, work projects, study tracks
 
-## Core Principles
-1. **Atomic notes**: Keep notes focused on single concepts (ideal: 50–80 lines)
-2. **Link-first**: Prefer wikilinks to existing notes over duplicating content
-3. **Source-backed**: New factual claims must cite [[Zotero]] or [[Lectures]]
-4. **Scannability**: Notes should remain readable in one viewport
-5. **Logging**: All real edits must be logged to `toolkit/automation-log.md`
-6. **Privacy**: Never expose content from Settings, Calendar, or sensitive personal data
+### 3. **Project Tracking**
+- Active project work: `2. ProjectNotes/`
+- Meeting notes, deliverables, task lists, thematic explorations
+- Integrated with work and research MOCs
 
-## Getting Started
-1. Refer to [`vault-context.md`](vault-context.md) for complete vault rules and philosophy
-2. Open a command file from `commands/` to understand its workflow
-3. Provide context (note title, section, or challenge) when invoking a command
-4. Check `toolkit/automation-log.md` to review automated changes
+### 4. **Source Management**
+- **Zotero:** Primary bibliography manager (`4. Individual Source/Zotero/`)
+- **Lectures:** Course materials and lecture notes (`4. Individual Source/Lectures/`)
 
-## Quick Links
-- **Status system:** See `vault-context.md` § Status System
-- **Enrichment rules:** See `vault-context.md` § Atomic Note Rules
-- **Privacy/safety rules:** See `vault-context.md` § Safety and Privacy Rules
-- **Change log:** `toolkit/automation-log.md`
+
+### 5. **Visual Documentation**
+- Excalidraw (.`excalidraw.md` files): Field notes, mind maps, diagrams
+- Located in: `6. Excali/`
+- Used for conference presentations, lab exercises, field trips
+
+### 6. **Time Organization**
+- Located in: `5. Calendar/` [Privacy Protected]
+- Daily, weekly, monthly, yearly views
+- Google Calendar integration
+- Structure may be referenced, but content is private
+
+### 7. **Automation & AI Integration**
+- **Obsidian Automation:** Custom scripts in `Obsidian_automation/`
+- **AI Command System:** Reusable recipes in `.ai-commands/`
+- **Automation Log:** Track all edits in `toolkit/automation-log.md`
+
+### 8. **Supplementary Tools**
+- **OneNote (Samsung Galaxy Tab S9):** Hand-drawn visual notes and sketches using the S Pen; synced into vault via the `OneNote/` folder
+- **Excalidraw:** Embedded vector drawing and diagramming within Obsidian
+- **Google Calendar:** Time management & scheduling
+
+### 9. **Device Ecosystem & Sync**
+- **Windows PC** — Primary vault editing environment (VS Code + Obsidian)
+- **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review
+- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`)
+- **Syncthing** — Peer-to-peer file sync across all devices; keeps the vault in sync without a cloud intermediary
+
+---
+
+## Obsidian Plugins
+
+### Community Plugins (42 total)
+1. **Dataview** — Query and display vault data programmatically don't use it that much anymore, as it is replaced with base core plugin
+2. **Templater** — Advanced template automation with JavaScript
+4. **Obsidian Tasks** — Task tracking and management within notes
+5. **Style Settings** — Customizable theme and plugin styling
+6. **QuickAdd** — Rapid note capture and templated creation
+7. **Periodic Notes** — Enhanced daily/weekly/monthly note handling
+8. **URL into Selection** — Convert selected URLs into proper links
+9. **Natural Language Dates** — Parse text dates like "tomorrow" or "next week"
+10. **Meta Bind Plugin** — Create interactive inputs and buttons in notes
+11. **Commander** — Customizable command palette and hotkeys
+12. **Folder Notes** — Folder-level note functionality
+13. **Global Hotkeys** — System-wide keyboard shortcuts
+14. **Homepage** — Custom dashboard on vault startup
+15. **Journals** — Dedicated journal management
+16. **LaTeX Suite** — Math and equation rendering/editing
+17. **Map View** — Geographic location visualization, ideal for visualization of fieldwork notes
+18. **Pretty Properties** — Enhanced frontmatter/property display
+19. **Always Color Text** — Syntax highlighting for colored text
+20. **Table Editor** — WYSIWYG table editing
+21. **Advanced URI** — External links with vault control
+22. **Dynamic Outline** — Live outline with search
+23. **Emoji Toolbar** — Quick emoji insertion
+24. **Excalidraw Plugin** — Native vector drawing integration
+25. **MonoNote** — Single-note focus mode
+26. **Multi-Properties** — Enhanced property management
+27. **Media Notes** — Embed and annotate media files
+28. **Pixel Perfect Image** — Fine-grained image placement
+29. **Quick Tagger** — Rapid tag management
+30. **Recent Files** — Quick access to recently modified notes
+31. **Recipe View** — Recipe card formatting and viewing
+32. **Spaced Repetition** — Flashcard review system
+33. **Tag Wrangler** — Tag hierarchy and bulk management
+34. **Task Notes** — Task-focused note templates
+35. **Book Search Plugin** — Search and import book metadata
+36. **Checklist Reset** — Auto-reset daily checklists
+37. **Icon Folder** — Custom folder icons
+38. **Zotero Desktop Connector** — Integrated bibliography management
+39. **Maps** — OSM and map integration
+40. **@ Symbol Linking** — Alternative linking syntax
+41. **Obsidian Importer** — Import from external sources
+  
+### Core Plugins (Enabled)
+- File Explorer
+- Global Search
+- Quick Switcher
+- Graph View
+- Backlinks
+- Outgoing Links
+- Tag Pane
+- Page Preview
+- Daily Notes
+- Templates
+- Command Palette
+- Slash Commands
+- Starred Notes
+- Markdown Importer
+- Outline
+- Word Count
+- Slides
+- Audio Recorder
+- File Recovery
+- Canvas
+- Bookmarks
+- Properties
+- Web Viewer
+- Bases
+
+### Core Plugins (Disabled)
+- Note Composer
+- ZK Prefixer
+- Random Note
+- Editor Status
+- Workspaces
+- Publish
+- Sync
+- Footnotes
+
+---
+
+## Core Principles & Rules
+
+### Atomic Note Standards
+- **Scope:** One idea per note
+- **Length:** 50–80 lines (ideal); max 100 lines
+- **Scannability:** Readable in one viewport
+- **Linking:** Wikilinks preferred over duplication
+
+### Citing & Sourcing
+- New factual claims → cite [[Zotero]], [[Lectures]], or specific sources
+- Use `vault-context.md` for enrichment & condensing workflows
+- Update note status after significant additions
+
+### Status Tagging
+Use only colored circle indicators (never text labels):
+```yaml
+Status: 🟨  # current status
+```
+
+### Privacy & Safety
+- Do not expose: Calendar contents, Settings, API keys, passwords
+- Never analyze personal ID info or sensitive data
+- File names/structure may be referenced, but content is off-limits
+
+### Logging
+- All meaningful changes → `toolkit/automation-log.md`
+- Include: date, note title, type of change, reason
+- Essential for tracking automation and maintaining audit trail
+
+---
+
+## AI Command System
+
+Located in `.ai-commands/` for AI-agnostic automation.
+
+### Available Commands
+- **`/enrich-note`** — Add context and wikilinks to Zettelkasten notes
+- **`/condense-note`** — Restructure and remove redundancy
+- **`/find-related`** — Locate connected notes via semantic search
+- **`/link-existing`** — Create wikilinks instead of duplicating
+- **`/cite-sources`** — Ensure proper source attribution
+- **`/update-status`** — Maintain note status indicators
+- **`/materialize-stale-links`** — Fix or identify broken links
+
+### Getting Started with AI Commands
+1. See [`vault-context.md`](.ai-commands/vault-context.md) for detailed rules
+2. Open a command file from `.ai-commands/commands/`
+3. Provide your note title and specific challenge
+4. Commands will follow vault conventions and log results
+
+---
+
+## Key Contact & Reference Points
+- **Personal MOCs:** `1. Areas Interest MOC/`
+- **Zettelkasten:** `3. Permanent notes/Zettelkasten/`
+- **Zotero Library:** `4. Individual Source/Zotero/`
+- **Automation Log:** `toolkit/automation-log.md`
+- **Vault Rules:** `.ai-commands/vault-context.md`
