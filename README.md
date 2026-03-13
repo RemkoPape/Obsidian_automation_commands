@@ -274,6 +274,58 @@ Life/
 
 ---
 
+## Tags and Templates
+
+Scope: template files only (`*template*.md`), and tags listed below are only frontmatter tags defined in those template files.
+
+### Template-Defined Tags (frontmatter only)
+Total unique tags: 41
+
+| Tag 1 | Tag 2 | Tag 3 |
+| --- | --- | --- |
+| `{{tags}} (1)` | `â²ï¸HistoricalTimeline (1)` | `Application-toolsðŸ› ï¸ (1)` |
+| `ArtðŸŽ¨ (1)` | `AssignmentðŸ““ (1)` | `CompaniesðŸ­ (2)` |
+| `ConstructionMaterialðŸ—ï¸ (1)` | `CountryðŸï¸ (1)` | `CourseðŸ« (1)` |
+| `ElementsðŸ§ª (1)` | `EventsðŸŽŸï¸ (1)` | `excalidraw (1)` |
+| `FieldworkðŸ”¨ (1)` | `FoldernoteðŸ“‚ (2)` | `GamesðŸŽ® (1)` |
+| `GoogleEventðŸŽŸï¸ (1)` | `GoogleMeetingðŸ’¼ (1)` | `HikesðŸ¥¾ (1)` |
+| `LecturesðŸ›ï¸ (1)` | `LocationðŸ“ (1)` | `MeetingsðŸ’¼ (1)` |
+| `MOCSðŸŒŽ (1)` | `Mountainâ›°ï¸ (2)` | `OneNoteðŸ“ (1)` |
+| `OverviewsðŸ‘ï¸ (1)` | `PeopleðŸ™ (1)` | `PermanentNotesðŸ“ (2)` |
+| `ProjectPlanning (1)` | `RandomNotesðŸŽ² (1)` | `RecipesðŸ— (1)` |
+| `Settingâš™ï¸ (1)` | `SourcesðŸ“¥/BooksðŸ“š (1)` | `SourcesðŸ“¥/InternetClippingsðŸŒ (4)` |
+| `SourcesðŸ“¥/moviesðŸ¿ (1)` | `SourcesðŸ“¥/PodcastsðŸŽ§ (1)` | `SourcesðŸ“¥/RandomðŸŽ² (1)` |
+| `SourcesðŸ“¥/ResearchArticlesðŸ“œ (1)` | `SpeciesðŸ‚ (1)` | `SpeciesGroupðŸ‚ (1)` |
+| `VacationsðŸ›« (1)` | `ZettleNotesðŸ—„ï¸ (2)` |  |
+
+### Template Files
+Total: 59
+
+| Template 1 | Template 2 | Template 3 |
+| --- | --- | --- |
+| `3. Permanent notes/Zettelkasten/new concept template.md` | `4. Individual Source/Omnivore Drop/Archieved/Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `4. Individual Source/Omnivore Drop/Archieved/OM-Null & Alternative Hypotheses - Definitions, Templates & Examples.md` |
+| `4. Individual Source/Omnivore Drop/Working on/Synced/Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `4. Individual Source/Omnivore Drop/Working on/Synced/OM-Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md` |
+| `Random dump folder/Directory Template.md` | `Storage/__Templates/__Templates.md` | `Storage/__Templates/Application or tools Template.md` |
+| `Storage/__Templates/Art Template.md` | `Storage/__Templates/Building material Template.md` | `Storage/__Templates/Chemical element template.md` |
+| `Storage/__Templates/Companies Template.md` | `Storage/__Templates/Country template.md` | `Storage/__Templates/Course Template.md` |
+| `Storage/__Templates/Fieldworks template.md` | `Storage/__Templates/Games Template.md` | `Storage/__Templates/Hiking template.md` |
+| `Storage/__Templates/Historical Event Template.md` | `Storage/__Templates/IcsMeetingNote Template.md` | `Storage/__Templates/Lecture note Template.md` |
+| `Storage/__Templates/Location Template.md` | `Storage/__Templates/Meeting general note template.md` | `Storage/__Templates/Meeting note Template.md` |
+| `Storage/__Templates/MOC Template.md` | `Storage/__Templates/Monthly Template.md` | `Storage/__Templates/Mountain Grouping template.md` |
+| `Storage/__Templates/Mountain Template.md` | `Storage/__Templates/New Template.md` | `Storage/__Templates/No Template.md` |
+| `Storage/__Templates/Obsidian Folder Template.md` | `Storage/__Templates/Overview note Template.md` | `Storage/__Templates/Periods of History template.md` |
+| `Storage/__Templates/Person Template.md` | `Storage/__Templates/Political party template.md` | `Storage/__Templates/Project Note Template.md` |
+| `Storage/__Templates/Project Template.md` | `Storage/__Templates/Quote Template.md` | `Storage/__Templates/Random note template.md` |
+| `Storage/__Templates/Recipe Template.md` | `Storage/__Templates/Settings Template.md` | `Storage/__Templates/Simple Assignment template.md` |
+| `Storage/__Templates/Sources/Book review Template.md` | `Storage/__Templates/Sources/Movie Template.md` | `Storage/__Templates/Sources/OneNote Template.md` |
+| `Storage/__Templates/Sources/Podcasts Template.md` | `Storage/__Templates/Sources/Random Source Template.md` | `Storage/__Templates/Sources/ZoteroNote Template.md` |
+| `Storage/__Templates/Species group template.md` | `Storage/__Templates/Species Template.md` | `Storage/__Templates/Task Template.md` |
+| `Storage/__Templates/TasksNotes template.md` | `Storage/__Templates/Template simple company.md` | `Storage/__Templates/Thematic Notes Project Template.md` |
+| `Storage/__Templates/Vacation Template.md` | `Storage/__Templates/Yearly Template.md` | `Storage/__Templates/Zettle Template.md` |
+| `Unsorted/Bug Template.md` | `Unsorted/Story template.md` |  |
+
+---
+
 ## Core Principles & Rules
 
 ### Atomic Note Standards
