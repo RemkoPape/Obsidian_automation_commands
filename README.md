@@ -376,6 +376,23 @@ Located in `.ai-commands/` for AI-agnostic automation.
 3. Provide your note title and specific challenge
 4. Commands will follow vault conventions and log results
 
+
+---
+
+## Copilot Instructions
+
+This repository uses:
+
+- `.github/copilot-instructions.md`
+
+This file defines startup instructions for Copilot in this workspace, including reading:
+
+- `.ai-commands/README.md`
+- `.ai-commands/vault-context.md`
+
+to apply vault rules consistently at the start of each session.
+
+
 ---
 
 ## Key Contact & Reference Points
