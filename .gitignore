@@ -7,5 +7,5 @@
 # Keep AI automation scripts/recipes tracked
 !/.ai-commands/
 !/.ai-commands/**
-!/github/
+!/.github/
 !/.github/**
