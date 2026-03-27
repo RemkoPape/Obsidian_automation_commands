@@ -36,8 +36,8 @@ Life/
 │       ├── Master options & admissions   # Study planning
 │       └── [And many more thematic hubs]
 │
-├── 2. ProjectNotes/                      # Active project documentation
-│   ├── 2. ProjectNotes.md                # Overview note
+├── 2.ProjectNotes/                       # Active project documentation
+│   ├── 2.ProjectNotes.md                 # Overview note
 │   ├── Main Project Notes/               # Long-running projects:
 │   │   ├── GEO5960 - Master thesis.md    # Active MSc thesis project
 │   │   ├── Drone start-up.md             # Drone geoscience venture
@@ -90,7 +90,7 @@ Life/
 │   │   └── PDFs/                         # Stored PDF copies
 │   ├── Lectures/                         # Course & lecture notes
 │   ├── Books read/                       # Book summaries & highlights
-│   ├── Fieldwork/                        # Field campaign notes
+│   ├── FIeldwork/                        # Field campaign notes
 │   ├── Omnivore Drop/                    # Web article clippings (via Omnivore)
 │   ├── Podcasts/                         # Podcast notes
 │   ├── Web quick clips/                  # Fast web captures
@@ -116,7 +116,6 @@ Life/
 │   └── ExcaliBrain Snapshot - Home       # Vault graph / brain snapshot
 │
 ├── General Overview of Vault/            # Meta-documentation of the vault system
-├── Obsidian_automation/                  # Automation scripts & workflows
 ├── OneNote/                              # Imported or mirrored OneNote content
 ├── Random dump folder/                   # Unsorted quick-capture area
 ├── Settings/                             # Obsidian config & scripts [PRIVATE]
@@ -154,7 +153,7 @@ Life/
 - Used for research areas, work projects, study tracks
 
 ### 3. **Project Tracking**
-- Active project work: `2. ProjectNotes/`
+- Active project work: `2.ProjectNotes/`
 - Meeting notes, deliverables, task lists, thematic explorations
 - Integrated with work and research MOCs
 
@@ -175,7 +174,6 @@ Life/
 - Structure may be referenced, but content is private
 
 ### 7. **Automation & AI Integration**
-- **Obsidian Automation:** Custom scripts in `Obsidian_automation/`
 - **AI Command System:** Reusable recipes in `.ai-commands/`
 - **Automation Log:** Track all edits in `toolkit/automation-log.md`
 
@@ -194,7 +192,7 @@ Life/
 
 ## Obsidian Plugins
 
-### Community Plugins (42 total)
+### Community Plugins (41 total)
 1. **Dataview** — Query and display vault data programmatically don't use it that much anymore, as it is replaced with base core plugin
 2. **Templater** — Advanced template automation with JavaScript
 4. **Obsidian Tasks** — Task tracking and management within notes
@@ -299,7 +297,7 @@ Total unique tags: 41
 | `VacationsðŸ›« (1)` | `ZettleNotesðŸ—„ï¸ (2)` |  |
 
 ### Template Files
-Total: 59
+Total: 65
 
 | Template 1 | Template 2 | Template 3 |
 | --- | --- | --- |
