@@ -105,7 +105,7 @@ Word count is more accurate measure
 ### Rule 2: Preserve Other YAML
 ```
 Only change Status: field
-Don't modify Date, tags, Uplink, etc.
+Don't modify Date, Link, aliases, tags, Uplink, etc.
 ```
 
 ### Rule 3: Round Thresholds

@@ -3,7 +3,7 @@
 **Trigger:** `/enrich-note`  
 **Purpose:** Intelligently enrich a Zettelkasten note following atomic note principles  
 **Tools:** `read`, `edit`, `grep_search`, `file_search`  
-**References:** `../vault-context.md`, `toolkit/templates/new concept template.md`
+**References:** `../vault-context.md`, `3. Permanent notes/Zettelkasten/new concept template.md`
 
 ---
 
@@ -126,7 +126,7 @@ When adding content:
 - Preserve all existing text
 - Maintain markdown formatting
 - Add proper footnotes [^n]: [[Source|Author Year]]
-- Keep existing tags and uplinks
+- Keep existing tags, uplinks, and Link field
 - Update Status emoji if word count changes tier:
   - < 50 words → 🟥
   - 50-99 words → 🟧
@@ -190,7 +190,7 @@ Never add unsourced claims
 
 ### Rule 4: Preserve Existing Structure
 ```
-✅ Keep: All existing content, tags, uplinks, citations
+✅ Keep: All existing content, tags, uplinks, Link field, citations
 ❌ Don't: Rewrite, reorganize, remove, or "improve" existing text
 ```
 

@@ -100,6 +100,7 @@ Never use text labels or malformed YAML block values for `Status`.
 ### Preserve These Fields
 Do not casually rewrite or regenerate:
 - `Date`
+- `Link`
 - `aliases`
 - `Uplink`
 - `tags`
@@ -119,6 +120,27 @@ tags:
   - PermanentNotes📝
   - ZettleNotes🗄️
 ```
+
+---
+
+## Obsidian File Conventions
+
+### Markdown Notes
+- Use `[[wikilinks]]` for internal vault connections and standard Markdown links for external URLs.
+- Use `![[embeds]]` for notes, images, and PDFs when you want inline content.
+- Keep Obsidian-specific syntax like callouts, comments, highlights, footnotes, and math when it already exists in the note.
+
+### Vault Frontmatter Pattern
+- Primary concept notes in this vault commonly use `Date`, `Link`, `aliases`, `tags`, `Status`, and `Uplink`.
+- Preserve the existing casing and data shape of those fields.
+- `Status` is an emoji field only.
+- `Uplink` and `tags` must stay YAML arrays.
+- `Link` is part of the vault's template pattern and should not be dropped unless the user asks.
+
+### Bases and Canvas
+- `.base` files are YAML-driven note databases with filters, formulas, properties, summaries, and views.
+- `.canvas` files are JSON Canvas documents with `nodes` and `edges`.
+- Only use these formats when the user explicitly asks for Bases or Canvas work.
 
 ---
 
@@ -147,8 +169,8 @@ tags:
 ## Templates and Citation Rules
 
 ### Template location
-- `toolkit/templates/`
-- Primary concept template: `toolkit/templates/new concept template.md`
+- `3. Permanent notes/Zettelkasten/`
+- Primary concept template: `3. Permanent notes/Zettelkasten/new concept template.md`
 
 ### Tail block placement rule
 For generated concept notes, keep this block as the final part of the note:
@@ -157,6 +179,9 @@ For generated concept notes, keep this block as the final part of the note:
 - `**Opposite**:`
 - `**Future**:`
 - `**Reference**:`
+
+### Obsidian quick reference
+- See `skills/obsidian-system-at-a-glance.md` for one-glance operational guidance on Markdown, Bases, and Canvas behavior.
 
 ### Citation format
 ```markdown

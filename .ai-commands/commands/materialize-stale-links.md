@@ -3,7 +3,7 @@
 **Trigger:** `/materialize-stale-links`  
 **Purpose:** Create missing notes for unresolved wikilinks that appear stale, using backlink context only  
 **Tools:** `read`, `grep_search`, `file_search`, `edit`  
-**References:** `../vault-context.md`, `toolkit/templates/new concept template.md`
+**References:** `../vault-context.md`, `3. Permanent notes/Zettelkasten/new concept template.md`
 
 ---
 
@@ -30,7 +30,7 @@ If the user specifies a different threshold, use that instead.
 ### STEP 1: Read shared context
 ```text
 Read: .ai-commands/vault-context.md
-Read: toolkit/templates/new concept template.md
+Read: 3. Permanent notes/Zettelkasten/new concept template.md
 ```
 
 ### STEP 2: Define scan scope
@@ -95,7 +95,7 @@ Then ask which ones to create.
 
 ### STEP 7: Create selected notes
 For each approved note:
-- use `toolkit/templates/new concept template.md`
+- use `3. Permanent notes/Zettelkasten/new concept template.md`
 - place the file in `3. Permanent notes/Zettelkasten/`
 - keep it short and atomic
 - set `Status` based on created word count

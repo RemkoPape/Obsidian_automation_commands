@@ -1,10 +1,10 @@
-# Life Vault — Knowledge Management System
+﻿# Life Vault — Knowledge Management System
 
 **Owner:** [redacted]  
 **Last Updated:** March 12, 2026  
 **Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar  
 **Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
-**Devices:** Windows PC (primary) · Samsung Galaxy Tab S9 (visual notes) · Android Phone (mobile capture)  
+**Devices:** Windows PC (primary) · Samsung Galaxy Tab S9 (visual notes) e· Android Phone (mobile capture)  
 **Sync:** Syncthing (cross-device vault synchronization)
 
 ---
@@ -281,20 +281,20 @@ Total unique tags: 41
 
 | Tag 1 | Tag 2 | Tag 3 |
 | --- | --- | --- |
-| `{{tags}} (1)` | `â²ï¸HistoricalTimeline (1)` | `Application-toolsðŸ› ï¸ (1)` |
-| `ArtðŸŽ¨ (1)` | `AssignmentðŸ““ (1)` | `CompaniesðŸ­ (2)` |
-| `ConstructionMaterialðŸ—ï¸ (1)` | `CountryðŸï¸ (1)` | `CourseðŸ« (1)` |
-| `ElementsðŸ§ª (1)` | `EventsðŸŽŸï¸ (1)` | `excalidraw (1)` |
-| `FieldworkðŸ”¨ (1)` | `FoldernoteðŸ“‚ (2)` | `GamesðŸŽ® (1)` |
-| `GoogleEventðŸŽŸï¸ (1)` | `GoogleMeetingðŸ’¼ (1)` | `HikesðŸ¥¾ (1)` |
-| `LecturesðŸ›ï¸ (1)` | `LocationðŸ“ (1)` | `MeetingsðŸ’¼ (1)` |
-| `MOCSðŸŒŽ (1)` | `Mountainâ›°ï¸ (2)` | `OneNoteðŸ“ (1)` |
-| `OverviewsðŸ‘ï¸ (1)` | `PeopleðŸ™ (1)` | `PermanentNotesðŸ“ (2)` |
-| `ProjectPlanning (1)` | `RandomNotesðŸŽ² (1)` | `RecipesðŸ— (1)` |
-| `Settingâš™ï¸ (1)` | `SourcesðŸ“¥/BooksðŸ“š (1)` | `SourcesðŸ“¥/InternetClippingsðŸŒ (4)` |
-| `SourcesðŸ“¥/moviesðŸ¿ (1)` | `SourcesðŸ“¥/PodcastsðŸŽ§ (1)` | `SourcesðŸ“¥/RandomðŸŽ² (1)` |
-| `SourcesðŸ“¥/ResearchArticlesðŸ“œ (1)` | `SpeciesðŸ‚ (1)` | `SpeciesGroupðŸ‚ (1)` |
-| `VacationsðŸ›« (1)` | `ZettleNotesðŸ—„ï¸ (2)` |  |
+| `{{tags}} (1)` | `⏲️HistoricalTimeline (1)` | `Application-tools🛠️ (1)` |
+| `Art🎨 (1)` | `Assignment📓 (1)` | `Companies🏭 (2)` |
+| `ConstructionMaterial🏗️ (1)` | `Country🏝️ (1)` | `Course🏫 (1)` |
+| `Elements🧪 (1)` | `Events🎟️ (1)` | `excalidraw (1)` |
+| `Fieldwork🔨 (1)` | `Foldernote📂 (2)` | `Games🎮 (1)` |
+| `GoogleEvent🎟️ (1)` | `GoogleMeeting💼 (1)` | `Hikes🥾 (1)` |
+| `Lectures🏛️ (1)` | `Location📍 (1)` | `Meetings💼 (1)` |
+| `MOCS🌎 (1)` | `Mountain⛰️ (2)` | `OneNote📝 (1)` |
+| `Overviews👁️ (1)` | `People🙍 (1)` | `PermanentNotes📝 (2)` |
+| `ProjectPlanning (1)` | `RandomNotes🎲 (1)` | `Recipes🍗 (1)` |
+| `Setting⚙️ (1)` | `Sources📥/Books📚 (1)` | `Sources📥/InternetClippings🌐 (4)` |
+| `Sources📥/movies🍿 (1)` | `Sources📥/Podcasts🎧 (1)` | `Sources📥/Random🎲 (1)` |
+| `Sources📥/ResearchArticles📜 (1)` | `Species🐂 (1)` | `SpeciesGroup🐂 (1)` |
+| `Vacations🛫 (1)` | `ZettleNotes🗄️ (2)` |  |
 
 ### Template Files
 Total: 65
@@ -399,3 +399,4 @@ to apply vault rules consistently at the start of each session.
 - **Zotero Library:** `4. Individual Source/Zotero/`
 - **Automation Log:** `toolkit/automation-log.md`
 - **Vault Rules:** `.ai-commands/vault-context.md`
+

@@ -15,9 +15,12 @@ These markdown files act as reusable command recipes that can be followed by any
 ├── README.md             # This file
 ├── vault-context.md      # Complete vault rules, philosophy, and conventions
 ├── commands/             # Individual slash-command recipes
-├── skills/               # Multi-step workflows (future expansion)
+├── skills/               # Reusable AI reference workflows
 └── agents/               # Specialist agent definitions (future expansion)
 ```
+
+## Skills
+- `skills/obsidian-system-at-a-glance.md` — One-glance operational reference for Obsidian Markdown, Bases, Canvas, and vault-specific constraints
 
 ## Available Commands
 
@@ -40,7 +43,8 @@ These markdown files act as reusable command recipes that can be followed by any
 3. **Source-backed**: New factual claims must cite [[Zotero]] or [[Lectures]]
 4. **Scannability**: Notes should remain readable in one viewport
 5. **Logging**: All real edits must be logged to `toolkit/automation-log.md`
-6. **Privacy**: Never expose content from Settings, Calendar, or sensitive personal data
+6. **Vault frontmatter**: Preserve `Date`, `Link`, `aliases`, `tags`, `Status`, and `Uplink` exactly as they appear in concept notes
+7. **Privacy**: Never expose content from Settings, Calendar, or sensitive personal data
 
 ## Getting Started
 1. Refer to [`vault-context.md`](vault-context.md) for complete vault rules and philosophy
@@ -52,4 +56,5 @@ These markdown files act as reusable command recipes that can be followed by any
 - **Status system:** See `vault-context.md` § Status System
 - **Enrichment rules:** See `vault-context.md` § Atomic Note Rules
 - **Privacy/safety rules:** See `vault-context.md` § Safety and Privacy Rules
+- **Obsidian system reference:** `skills/obsidian-system-at-a-glance.md`
 - **Change log:** `toolkit/automation-log.md`

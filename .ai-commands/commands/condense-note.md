@@ -3,7 +3,7 @@
 **Trigger:** `/condense-note`  
 **Purpose:** Reduce verbose notes to atomic size (50-60 lines target, 80 max)  
 **Tools:** `read`, `edit`  
-**References:** `../vault-context.md`, `toolkit/templates/new concept template.md`
+**References:** `../vault-context.md`, `3. Permanent notes/Zettelkasten/new concept template.md`
 
 ---
 
@@ -25,7 +25,7 @@ This command condenses notes that have grown too long by:
 ### STEP 1: Read AI Workspace Context and Template
 ```
 Read: .ai-commands/vault-context.md
-Read: toolkit/templates/new concept template.md
+Read: 3. Permanent notes/Zettelkasten/new concept template.md
 ```
 Understand what an atomic note should look like.
 
@@ -255,6 +255,7 @@ Every citation must remain:
 Keep all YAML properties:
 - aliases
 - Date (don't update)
+- Link
 - tags (all of them)
 - Status (update based on final word count)
 - Uplink (preserve)
