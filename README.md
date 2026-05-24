@@ -1,8 +1,8 @@
-﻿# Life Vault — Knowledge Management System
+# Life Vault — Knowledge Management System
 
 **Owner:** [redacted]  
-**Last Updated:** March 12, 2026  
-**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar  
+**Last Updated:** May 24, 2026  
+**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, Taskforge (android app), Obsidian webclipper,  
 **Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
 **Devices:** Windows PC (primary) · Samsung Galaxy Tab S9 (visual notes) e· Android Phone (mobile capture)  
 **Sync:** Syncthing (cross-device vault synchronization)
@@ -50,7 +50,8 @@ Life/
 │   │   └── ProjectMeetings.md
 │   ├── Deliverables notes/               # Deadline-linked output tracking
 │   ├── Peerdraft/                        # Collaborative drafts
-│   ├── Tasks/                            # Project-level task lists
+│   ├── Tasks/                            # Project-level task lists captured with 
+|   |                                       quickadd or on phone/tablet Taskforge.
 │   └── Thematic notes/                   # Topic deep-dives per project
 │
 ├── 3. Permanent notes/                   # Long-term atomic knowledge base
@@ -61,26 +62,26 @@ Life/
 │   │   ├── Soil science & land degradation
 │   │   ├── Geohazards                    # (Landslides, earthquakes, floods)
 │   │   ├── Statistics & mathematics      # (Distributions, tests, functions, calculus)
-│   │   ├── GIS & remote sensing
-│   │   ├── Ecology & biogeochemistry
-│   │   ├── Investing & finance
-│   │   ├── Dutch politics & geopolitics
-│   │   ├── Personal productivity & PKM
-│   │   └── Personal & miscellaneous
-│   ├── Application or Tools/
-│   ├── Art/
-│   ├── Class assignments/
-│   ├── Companies/
-│   ├── Courses/
-│   ├── Events/
-│   ├── Games/
-│   ├── Hikes/
-│   ├── Important locations/
-│   ├── Important people/
-│   ├── Quotes/
-│   ├── Species of Interest/
-│   ├── Vacation planning/
-│   └── Work/
+│   │   ├── GIS & remote sensing          #
+│   │   ├── Ecology & biogeochemistry     #
+│   │   ├── Investing & finance           #
+│   │   ├── Dutch politics & geopolitics  #
+│   │   ├── Personal productivity & PKM   #
+│   │   └── Personal & miscellaneous      #
+│   ├── Application or Tools/             # Handy tools & important info about them 
+│   ├── Art/                              # Art
+│   ├── Class assignments/                # Class assignment like reports, GIS work etc
+│   ├── Companies/                        # Companies and Organizations
+│   ├── Courses/                          # Courses during my master and bachelor
+│   ├── Events/                           # historical events in history
+│   ├── Games/                            # games
+│   ├── Hikes/                            # Hikes that ive done or planning
+│   ├── Important locations/              # Locations around the world Georeferenced
+│   ├── Important people/                 # Family, friends, authors, etc
+│   ├── Quotes/                           # quotes that are nice
+│   ├── Species of Interest/              # Animals and plants that are intersting
+│   ├── Vacation planning/                # Vacations
+│   └── Work/                             # work notes and assignments
 │
 ├── 4. Individual Source/                 # Source material & references
 │   ├── 4. Individual Source.md           # Overview note
@@ -91,14 +92,14 @@ Life/
 │   ├── Lectures/                         # Course & lecture notes
 │   ├── Books read/                       # Book summaries & highlights
 │   ├── FIeldwork/                        # Field campaign notes
-│   ├── Omnivore Drop/                    # Web article clippings (via Omnivore)
 │   ├── Podcasts/                         # Podcast notes
-│   ├── Web quick clips/                  # Fast web captures
-│   ├── Quick capture phone/              # Mobile quick-capture inbox
-│   ├── Movie reviews/
-│   ├── Recipes/
-│   ├── RandomSource/
-│   └── Tasks/
+│   ├── Web quick clips/                  # Fast web captures with Obsidian webclipper
+│   ├── Quick capture phone/              # Mobile quick-capture inbox, using zettelnotes
+│   ├── Movie reviews/                    #
+│   ├── Recipes/                          #
+|   ├── RSS feed/                         # Feed of articles, videos, and podcasts  
+|   |                                       that I follow (e.g. Eon, Nature, BBC) 
+│   ├── RandomSource/                     # Source that does not fit in categories     
 │
 ├── 5. Calendar/                          # Time-based organization [PRIVATE]
 │   ├── Google weekly overview.md
@@ -156,6 +157,7 @@ Life/
 - Active project work: `2.ProjectNotes/`
 - Meeting notes, deliverables, task lists, thematic explorations
 - Integrated with work and research MOCs
+- Tasks are tracked with Status and managed through TaskForge and 
 
 ### 4. **Source Management**
 - **Zotero:** Primary bibliography manager (`4. Individual Source/Zotero/`)
@@ -181,11 +183,13 @@ Life/
 - **OneNote (Samsung Galaxy Tab S9):** Hand-drawn visual notes and sketches using the S Pen; synced into vault via the `OneNote/` folder
 - **Excalidraw:** Embedded vector drawing and diagramming within Obsidian
 - **Google Calendar:** Time management & scheduling
+- **Taskforge**: An android app, that is coupled to obsidian being able to capture and manage tasks and calendar items.
+- **Obsidian web clipper**: while browsing google chrome and finding a relevant article, video, or anything else. Web clipper allows for quick clipping of the information either highlighted or full page along with all information. This is within certain templates, see `Storage/Templates/Webclipper templates` for Default, Youtube, Tool & application, Data source, Data portal, Wikipedia, and Google maps templates. 
 
 ### 9. **Device Ecosystem & Sync**
 - **Windows PC** — Primary vault editing environment (VS Code + Obsidian)
-- **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review
-- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`)
+- **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review. In addition using taskforge, an easy way to manage and make task notes.
+- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`) and especially zettelnotes for quick notes on the go. In addition using taskforge, an easy way to manage and make task notes.
 - **Syncthing** — Peer-to-peer file sync across all devices; keeps the vault in sync without a cloud intermediary
 
 ---
@@ -301,8 +305,8 @@ Total: 65
 
 | Template 1 | Template 2 | Template 3 |
 | --- | --- | --- |
-| `3. Permanent notes/Zettelkasten/new concept template.md` | `4. Individual Source/Omnivore Drop/Archieved/Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `4. Individual Source/Omnivore Drop/Archieved/OM-Null & Alternative Hypotheses - Definitions, Templates & Examples.md` |
-| `4. Individual Source/Omnivore Drop/Working on/Synced/Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `4. Individual Source/Omnivore Drop/Working on/Synced/OM-Null & Alternative Hypotheses - Definitions, Templates & Examples.md` | `6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md` |
+| `3. Permanent notes/Zettelkasten/new concept template.md` | `Storage/__Templates/Article Template.md` | `Storage/__Templates/Cabin, Refugio, Camping etc stays Template.md` |
+| `Storage/__Templates/Geomorphologic Landform.md` | `Storage/__Templates/Parameter & Variable Template.md` | `6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md` |
 | `Random dump folder/Directory Template.md` | `Storage/__Templates/__Templates.md` | `Storage/__Templates/Application or tools Template.md` |
 | `Storage/__Templates/Art Template.md` | `Storage/__Templates/Building material Template.md` | `Storage/__Templates/Chemical element template.md` |
 | `Storage/__Templates/Companies Template.md` | `Storage/__Templates/Country template.md` | `Storage/__Templates/Course Template.md` |
@@ -352,6 +356,22 @@ Status: 🟨  # current status
 - All meaningful changes → `toolkit/automation-log.md`
 - Include: date, note title, type of change, reason
 - Essential for tracking automation and maintaining audit trail
+
+
+### Research Knowledge Workflow
+
+Scientific literature is treated as a dynamic knowledge source rather than a static archive. Papers move through a structured workflow designed to transform information into reusable, interconnected understanding.
+
+Paper → Zotero → Annotation → Literature Note → Permanent Notes → MOCs → Synthesis → Writing
+
+#### Workflow Stages
+- Capture: Papers, lectures, web articles, and field notes are collected through Zotero, web clipper, and quick-capture systems.
+	- Annotation: Literature is annotated by category such as background, methods, results, discussion, and key concepts. Annotation comments frequently contain direct wikilinks to related permanent notes.
+- Processing: [[Literature note]] summarize and structure the source material while extracting important concepts, mechanisms, and relationships.
+- Knowledge Extraction: Reusable ideas are transformed into [[Permanent notes|Evergreen atomic note]] notes within the [[Zettelkasten]] system.
+- Synthesis: Multiple papers are connected through thematic [[MOCK|moc]], synthesis notes, and project notes to identify broader patterns, contradictions, and research directions.
+- Output: Knowledge is applied in thesis work, scientific reviews, reports, presentations, fieldwork preparation, and long-term research projects.
+The system emphasizes semantic linking, concept reuse, and gradual knowledge accumulation across disciplines rather than isolated note storage.
 
 ---
 

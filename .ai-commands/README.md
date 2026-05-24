@@ -35,6 +35,7 @@ These markdown files act as reusable command recipes that can be followed by any
 
 ### Maintenance & Status
 - **`/cite-sources`** — Ensure new factual content is properly cited to Zotero or Lectures
+- **`/update-readmes`** — Update README-style vault documentation so it matches current structure and content
 - **`/update-status`** — Update Zettelkasten note status (🟥 stub, 🟧 seedling, 🟨 fern, 🟩 completed)
 
 ## Core Principles
