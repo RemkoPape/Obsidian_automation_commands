@@ -203,6 +203,7 @@ Primary commands:
 - `/enrich-note`
 - `/condense-note`
 - `/find-related`
+- `/aggregate-course-links`
 - `/update-status`
 - `/cite-sources`
 - `/link-existing`

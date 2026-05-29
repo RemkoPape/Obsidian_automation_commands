@@ -21,6 +21,7 @@ These markdown files act as reusable command recipes that can be followed by any
 
 ## Skills
 - `skills/obsidian-system-at-a-glance.md` — One-glance operational reference for Obsidian Markdown, Bases, Canvas, and vault-specific constraints
+- `skills/course-link-aggregation-reference.md` — Reference for extracting and ranking course outgoing inline wikilinks
 
 ## Available Commands
 
@@ -32,6 +33,7 @@ These markdown files act as reusable command recipes that can be followed by any
 - **`/find-related`** — Locate related notes in the vault using semantic or tag-based search
 - **`/link-existing`** — Create wikilinks to existing notes instead of duplicating content
 - **`/materialize-stale-links`** — Convert broken wikilinks to working ones or identify orphaned references
+- **`/aggregate-course-links`** — Aggregate outgoing inline wikilinks from a course and associated notes into one ranked note
 
 ### Maintenance & Status
 - **`/cite-sources`** — Ensure new factual content is properly cited to Zotero or Lectures

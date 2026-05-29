@@ -283,22 +283,22 @@ Scope: template files only (`*template*.md`), and tags listed below are only fro
 ### Template-Defined Tags (frontmatter only)
 Total unique tags: 41
 
-| Tag 1 | Tag 2 | Tag 3 |
-| --- | --- | --- |
-| `{{tags}} (1)` | `⏲️HistoricalTimeline (1)` | `Application-tools🛠️ (1)` |
-| `Art🎨 (1)` | `Assignment📓 (1)` | `Companies🏭 (2)` |
-| `ConstructionMaterial🏗️ (1)` | `Country🏝️ (1)` | `Course🏫 (1)` |
-| `Elements🧪 (1)` | `Events🎟️ (1)` | `excalidraw (1)` |
-| `Fieldwork🔨 (1)` | `Foldernote📂 (2)` | `Games🎮 (1)` |
-| `GoogleEvent🎟️ (1)` | `GoogleMeeting💼 (1)` | `Hikes🥾 (1)` |
-| `Lectures🏛️ (1)` | `Location📍 (1)` | `Meetings💼 (1)` |
-| `MOCS🌎 (1)` | `Mountain⛰️ (2)` | `OneNote📝 (1)` |
-| `Overviews👁️ (1)` | `People🙍 (1)` | `PermanentNotes📝 (2)` |
-| `ProjectPlanning (1)` | `RandomNotes🎲 (1)` | `Recipes🍗 (1)` |
-| `Setting⚙️ (1)` | `Sources📥/Books📚 (1)` | `Sources📥/InternetClippings🌐 (4)` |
-| `Sources📥/movies🍿 (1)` | `Sources📥/Podcasts🎧 (1)` | `Sources📥/Random🎲 (1)` |
-| `Sources📥/ResearchArticles📜 (1)` | `Species🐂 (1)` | `SpeciesGroup🐂 (1)` |
-| `Vacations🛫 (1)` | `ZettleNotes🗄️ (2)` |  |
+| Tag 1                              | Tag 2                      | Tag 3                               |
+| ---------------------------------- | -------------------------- | ----------------------------------- |
+| `{{tags}} (1)`                     | `⏲️HistoricalTimeline (1)` | `Application-tools🛠️ (1)`          |
+| `Art🎨 (1)`                        | `Assignment📓 (1)`         | `Companies🏭 (2)`                   |
+| `ConstructionMaterial🏗️ (1)`      | `Country🏝️ (1)`           | `Course🏫 (1)`                      |
+| `Elements🧪 (1)`                   | `Events🎟️ (1)`            | `excalidraw (1)`                    |
+| `Fieldwork🔨 (1)`                  | `Foldernote📂 (2)`         | `Games🎮 (1)`                       |
+| `GoogleEvent🎟️ (1)`               | `GoogleMeeting💼 (1)`      | `Hikes🥾 (1)`                       |
+| `Lectures🏛️ (1)`                  | `Location📍 (1)`           | `Meetings💼 (1)`                    |
+| `MOCS🌎 (1)`                       | `Mountain⛰️ (2)`           | `OneNote📝 (1)`                     |
+| `Overviews👁️ (1)`                 | `People🙍 (1)`             | `PermanentNotes📝 (2)`              |
+| `ProjectPlanning (1)`              | `RandomNotes🎲 (1)`        | `Recipes🍗 (1)`                     |
+| `Setting⚙️ (1)`                    | `Sources📥/Books📚 (1)`    | `Sources📥/InternetClippings🌐 (4)` |
+| `Sources📥/movies🍿 (1)`           | `Sources📥/Podcasts🎧 (1)` | `Sources📥/Random🎲 (1)`            |
+| `Sources📥/ResearchArticles📜 (1)` | `Species🐂 (1)`            | `SpeciesGroup🐂 (1)`                |
+| `Vacations🛫 (1)`                  | `ZettleNotes🗄️ (2)`       |                                     |
 
 ### Template Files
 Total: 65
