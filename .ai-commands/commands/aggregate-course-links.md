@@ -101,6 +101,7 @@ Tie-breaker rule for equal counts:
 
 Filtering step (apply after normalization, before final counting):
 - Exclude non-concept administrative/file targets by pattern (case-insensitive substrings). Suggested patterns: `master`, `thesis`, `presentation`, `report`, `pdf`, `oral exam`, `application`, `peer assessment`, `slides`, `dataset`, `fieldwork overview`.
+- Exclude links that point to the course hub, source notes, or other self/course-admin pages (these are considered administrative/self-references and should not contribute to the ranking). Exception: preserve such links when the target appears to be a person (see person rule below) or when explicitly included via the `allow-list`.
 - Do NOT exclude inline person wikilinks — people explicitly linked in body text are preserved as concept nodes.
 - Preserve excluded targets and provenance in a separate section in the output note for review; include excluded counts in scan metadata and logs.
 - Respect `allow-list` from STEP 1 to override exclusions for specific targets.
@@ -114,8 +115,8 @@ Use this structure:
 
 ```markdown
 ---
-type: courseReview
-course: "{Course}"
+Type: CourseReview
+Course: "{Course}"
 source_folder: "4. Individual Source/Lectures/"
 Date: "{YYYY-MM-DD HH:MM}"
 Status: 🟨
@@ -143,6 +144,10 @@ tags:
 - [[Concept A]] - {count}
 - [[Concept B]] - {count}
 - ...
+
+## Unresolved Targets (after exclusion)
+- [[Unlinked Target A]] - {count}
+- [[Some/Path/To Target B]] - {count}
 
 ## Link Provenance
 ### [[Concept A]]
