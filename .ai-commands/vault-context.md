@@ -121,6 +121,15 @@ tags:
   - ZettleNotes🗄️
 ```
 
+Frontmatter property values in the notes themselves must use a single-item YAML array with a wikilink string when they need to be filterable in Bases. A plain scalar wikilink is not enough for reliable Base behavior. For example:
+```yaml
+GrowthForm:
+  - "[[Trees]]"
+PlantType:
+  - "[[Deciduous tree]]"
+```
+Keep the property key on its own line and keep the linked value quoted inside the array item.
+
 ---
 
 ## Obsidian File Conventions
@@ -136,6 +145,7 @@ tags:
 - `Status` is an emoji field only.
 - `Uplink` and `tags` must stay YAML arrays.
 - `Link` is part of the vault's template pattern and should not be dropped unless the user asks.
+- For Base-filtered properties such as species metadata, use a single-item YAML array containing a quoted wikilink string in the note frontmatter.
 
 ### Bases and Canvas
 - `.base` files are YAML-driven note databases with filters, formulas, properties, summaries, and views.
