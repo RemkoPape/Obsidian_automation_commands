@@ -218,48 +218,58 @@ Life/
 
 ## Obsidian Plugins
 
-### Community Plugins (41 total)
-1. **Dataview** — Query and display vault data programmatically don't use it that much anymore, as it is replaced with base core plugin
+*Last verified against `.obsidian/community-plugins.json` and `.obsidian/core-plugins.json` on August 5, 2026.*
+
+### Community Plugins — Enabled (42)
+1. **Dataview** — Query and display vault data programmatically; don't use it that much anymore, as it is replaced with the Bases core plugin
 2. **Templater** — Advanced template automation with JavaScript
-4. **Obsidian Tasks** — Task tracking and management within notes
-5. **Style Settings** — Customizable theme and plugin styling
-6. **QuickAdd** — Rapid note capture and templated creation
-7. **Periodic Notes** — Enhanced daily/weekly/monthly note handling
-8. **URL into Selection** — Convert selected URLs into proper links
-9. **Natural Language Dates** — Parse text dates like "tomorrow" or "next week"
-10. **Meta Bind Plugin** — Create interactive inputs and buttons in notes
-11. **Commander** — Customizable command palette and hotkeys
-12. **Folder Notes** — Folder-level note functionality
-13. **Global Hotkeys** — System-wide keyboard shortcuts
-14. **Homepage** — Custom dashboard on vault startup
-15. **Journals** — Dedicated journal management
-16. **LaTeX Suite** — Math and equation rendering/editing
-17. **Map View** — Geographic location visualization, ideal for visualization of fieldwork notes
-18. **Pretty Properties** — Enhanced frontmatter/property display
-19. **Always Color Text** — Syntax highlighting for colored text
-20. **Table Editor** — WYSIWYG table editing
-21. **Advanced URI** — External links with vault control
-22. **Dynamic Outline** — Live outline with search
-23. **Emoji Toolbar** — Quick emoji insertion
-24. **Excalidraw Plugin** — Native vector drawing integration
-25. **MonoNote** — Single-note focus mode
-26. **Multi-Properties** — Enhanced property management
-27. **Media Notes** — Embed and annotate media files
-28. **Pixel Perfect Image** — Fine-grained image placement
-29. **Quick Tagger** — Rapid tag management
-30. **Recent Files** — Quick access to recently modified notes
-31. **Recipe View** — Recipe card formatting and viewing
-32. **Spaced Repetition** — Flashcard review system
-33. **Tag Wrangler** — Tag hierarchy and bulk management
-34. **Task Notes** — Task-focused note templates
-35. **Book Search Plugin** — Search and import book metadata
-36. **Checklist Reset** — Auto-reset daily checklists
-37. **Icon Folder** — Custom folder icons
-38. **Zotero Desktop Connector** — Integrated bibliography management
-39. **Maps** — OSM and map integration
-40. **@ Symbol Linking** — Alternative linking syntax
-41. **Obsidian Importer** — Import from external sources
-  
+3. **Tasks** — Task tracking and management within notes
+4. **Style Settings** — Customizable theme and plugin styling
+5. **QuickAdd** — Rapid note capture and templated creation
+6. **Periodic Notes** — Enhanced daily/weekly/monthly note handling
+7. **Paste URL into selection** — Convert selected URLs into proper links
+8. **Natural Language Dates** — Parse text dates like "tomorrow" or "next week"
+9. **Meta Bind** — Create interactive inputs and buttons in notes
+10. **Commander** — Customizable command palette and hotkeys
+11. **Folder notes** — Folder-level note functionality
+12. **Journals** — Dedicated journal management
+13. **Latex Suite** — Math and equation rendering/editing
+14. **Map View** — Geographic location visualization, ideal for visualization of fieldwork notes
+15. **Pretty Properties** — Enhanced frontmatter/property display
+16. **Advanced Tables** — WYSIWYG table editing
+17. **Advanced URI** — External links with vault control
+18. **Emoji Toolbar** — Quick emoji insertion
+19. **Excalidraw** — Native vector drawing integration
+20. **Mononote** — Single-note focus mode
+21. **Multi Properties** — Enhanced property management
+22. **Media Notes** — Embed and annotate media files
+23. **Pixel Perfect Image** — Fine-grained image placement
+24. **Quick Tagger** — Rapid tag management
+25. **Recent Files** — Quick access to recently modified notes
+26. **Spaced Repetition** — Flashcard review system
+27. **Tag Wrangler** — Tag hierarchy and bulk management
+28. **TaskNotes** — Task-focused note templates
+29. **Book Search** — Search and import book metadata
+30. **Checklist Reset** — Auto-reset daily checklists
+31. **Iconize** — Custom folder icons
+32. **Importer** — Import from external sources
+33. **RSS Dashboard** — Feed of articles, YouTube channels, and podcasts with tagging and playback
+34. **Omnisearch** — Full-vault fuzzy/fulltext search engine
+35. **Hearth** — Customizable vault home screen (search, dashboard, launcher)
+36. **Custom Note Width** — Per-note line-width adjustment
+37. **Various Complements** — IDE-style word auto-completion
+38. **Kindle Highlights** — Sync Kindle book highlights via Amazon login or a My Clippings file
+39. **Todoist Sync** — Two-way sync of tasks with Todoist
+40. **Dynamic Outline** — Live outline with search
+41. **Zotero Integration** (Zotero Desktop Connector) — Integrated bibliography management
+42. **Ink** — listed as enabled in `community-plugins.json`, but there is no matching folder under `.obsidian/plugins/`, so Obsidian silently skips it. Likely a leftover config entry from a removed/renamed plugin — worth checking Community Plugins settings and removing the stale entry if confirmed unused.
+
+### Community Plugins — Installed but currently disabled (21)
+These have plugin folders in `.obsidian/plugins/` but are **not** in the enabled list, so they're off right now:
+Copilot, Homepage, Global Hotkeys, Recipe view, Obsidian LiveSync, Plugin Update Tracker, Projects, Timeline, Pane Relief, Peerdraft, Pexels Banner, Remotely Save, Sheet Plus, TaskNotes Workflows, Text Extractor, Timelines Revamped, Timelive, Obsidian Banners, Metadata Hider, Calendar, Excel
+
+*(Several of these have no `manifest.json` and may be partial/broken installs rather than intentional disables — worth a manual check in Obsidian's Community Plugins list if you want them cleaned up.)*
+
 ### Core Plugins (Enabled)
 - File Explorer
 - Global Search
@@ -273,13 +283,16 @@ Life/
 - Templates
 - Command Palette
 - Slash Commands
+- Editor Status
 - Starred Notes
 - Markdown Importer
 - Outline
 - Word Count
 - Slides
 - Audio Recorder
+- Workspaces
 - File Recovery
+- Publish
 - Canvas
 - Bookmarks
 - Properties
@@ -290,9 +303,6 @@ Life/
 - Note Composer
 - ZK Prefixer
 - Random Note
-- Editor Status
-- Workspaces
-- Publish
 - Sync
 - Footnotes
 
