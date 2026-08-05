@@ -2,7 +2,7 @@
 
 **Vault Name:** Life (Personal Knowledge Management)  
 **Owner:**   
-**Last Updated:** March 12, 2026  
+**Last Updated:** August 5, 2026  
 **Purpose:** Shared AI context for Obsidian note workflows, regardless of model or provider
 
 ---
@@ -25,17 +25,40 @@ This vault is a **Zettelkasten-based knowledge system** organized through MOCs, 
 Life/
 ├── 0. Map of Content/
 ├── 1. Areas Interest MOC/
-├── 2. ProjectNotes/
+├── 2.ProjectNotes/
+│   └── Tasks/                        # QuickAdd + TaskForge (see TaskForge section)
+│       └── Archive/                  # Completed TaskForge TaskNotes
 ├── 3. Permanent notes/
 │   └── Zettelkasten/                 # Primary atomic knowledge base
 ├── 4. Individual Source/
-│   ├── Zotero/
-│   └── Lectures/
+│   ├── Zotero/                       # Zot - Title.md
+│   ├── Lectures/                     # Lec -# - Lecture title - course code.md
+│   ├── Fieldwork/                    # Fieldwork - Title.md
+│   ├── Books read/                   # Bok - Title.md
+│   ├── Movie reviews/                # Mov - Title.md
+│   ├── Podcasts/                     # Pod - Title.md
+│   ├── RandomSource/                 # Ran - Title.md
+│   ├── Web quick clips/              # Clip - Title.md
+│   │   ├── Everything/
+│   │   ├── Wikipedia/
+│   │   ├── Youtube/
+│   │   └── USGS Earthquakes/
+│   ├── Quick capture phone/bookmarks/  # Pho - Title.md
+│   ├── RSS feed/                     # RSS - Title.md
+│   ├── Source Events/                # Eqk - Title.md
+│   └── AI chats/                     # Cht - Title.md
 ├── 5. Calendar/                      # Private; structure may be referenced, content should not be analyzed
 ├── 6. Excali/
+├── General Overview of Vault/
+├── OneNote/
+├── Random dump folder/
+├── Settings/                         # [PRIVATE] see Safety and Privacy Rules
+├── Storage/
+├── Unsorted/
+├── copilot/                          # GitHub Copilot chat data & memory
+├── AI toolkit/                       # Legacy quick-reference & template scratch space
 ├── toolkit/
-│   ├── automation-log.md
-│   └── templates/
+│   └── automation-log.md             # Canonical automation log
 └── .ai-commands/                     # AI-agnostic command system
     ├── vault-context.md
     ├── commands/
@@ -86,6 +109,7 @@ For Zettelkasten notes, use:
 - > 200 words → 🟩
 
 Use line count for enrichment decisions and word count for `Status` updates.
+Keep `Settings/Tags Taxonomy.md` in sync with these labels and statuses.
 
 **Formatting rule:**
 ```yaml
@@ -195,13 +219,49 @@ For generated concept notes, keep this block as the final part of the note:
 
 ### Citation format
 ```markdown
-[^1]: [[Zot_Author Year Title|Author Year]]
-[^2]: [[Lecture ## - Topic|Lecture ##]]
+[^1]: [[Zot - Title|Author Year]]
+[^2]: [[Lec - Topic|Lecture ##]]
 ```
 
 ### Source locations
 - `4. Individual Source/Zotero/`
 - `4. Individual Source/Lectures/`
+
+### Source note labels and filename patterns
+Every source note carries a pre-title label identifying how it was captured. When creating or renaming a source note, always apply the matching label — do not leave a source note unlabeled.
+
+| Label | Category | Folder |
+|---|---|---|
+| `Zot -` | Zotero literature note | `4. Individual Source/Zotero/` |
+| `Lec -` | Lecture / seminar / course note | `4. Individual Source/Lectures/` |
+| `Fieldwork -` | Field campaign note | `4. Individual Source/Fieldwork/` |
+| `Clip -` | Web Clipper capture | `4. Individual Source/Web quick clips/`, `4. Individual Source/Web quick clips/Everything/`, `4. Individual Source/Web quick clips/Wikipedia/`, `4. Individual Source/Web quick clips/Youtube/`, `4. Individual Source/Web quick clips/USGS Earthquakes/`, plus Data infrastructure clipper templates |
+| `RSS -` | RSS feed capture | `4. Individual Source/RSS feed/` |
+| `Bok -` | Book | `4. Individual Source/Books read/` |
+| `Mov -` | Movie | `4. Individual Source/Movie reviews/` |
+| `Pod -` | Podcast | `4. Individual Source/Podcasts/` |
+| `Ran -` | Uncategorized source | `4. Individual Source/RandomSource/` |
+| `Pho -` | Phone-saved bookmark | `4. Individual Source/Quick capture phone/bookmarks/` |
+| `Eqk -` | Earthquake event capture | `4. Individual Source/Source Events/` holds a legacy entry; live captures can also be filed under the earthquake clip subfolder |
+| `Cht -` | AI chat capture | `4. Individual Source/AI chats/` |
+
+Lecture notes should use the filename pattern `Lec -# - Lecture title - course code`. The lecture template / QuickAdd flow should prompt for lecture number, lecture title, and course code when creating a new note.
+
+When a note is renamed to apply a label, preserve the old title/citekey by adding it to the note's `aliases:` array rather than rewriting other notes' wikilinks — Obsidian resolves links by alias as well as filename.
+
+---
+
+## TaskForge
+
+TaskForge is a 3rd-party Android/tablet companion app — **not an Obsidian plugin** — used for capturing and managing tasks and calendar items on the go. It writes into the vault in two ways:
+
+1. **Inline quick tasks** — appended directly as `- [ ]` lines inside `2.ProjectNotes/Tasks/Quick tasks lists.md`.
+2. **TaskNotes** — standalone task note files created in `2.ProjectNotes/Tasks/`, moved to `2.ProjectNotes/Tasks/Archive/` once completed.
+
+### Special-case handling
+- Treat TaskForge-originated content as preserve-as-is, the same as the fields listed under "Preserve These Fields" — do not restructure, condense, or re-template it during automated passes.
+- Do not apply Zettelkasten atomic-note rules (length/status thresholds) to TaskForge TaskNotes; they follow their own task lifecycle instead.
+- Quick tasks inside `Quick tasks lists.md` may be interleaved with non-TaskForge tasks — do not reorder or deduplicate that file without being asked.
 
 ---
 

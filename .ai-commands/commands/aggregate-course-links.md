@@ -32,7 +32,7 @@ Optional runtime overrides:
 
 Default scan roots:
 - `4. Individual Source/Lectures/`
-- `4. Individual Source/FIeldwork/`
+- `4. Individual Source/Fieldwork/`
 - `3. Permanent notes/Class assignments/`
 - `2.ProjectNotes/`
 
@@ -47,7 +47,7 @@ grep_search pattern: "{COURSE_CODE}|{COURSE_NAME}"
             in: "4. Individual Source/Lectures/**"
 
 grep_search pattern: "{COURSE_CODE}|{COURSE_NAME}"
-            in: "4. Individual Source/FIeldwork/**"
+            in: "4. Individual Source/Fieldwork/**"
 
 grep_search pattern: "{COURSE_CODE}|{COURSE_NAME}"
             in: "3. Permanent notes/Class assignments/**"

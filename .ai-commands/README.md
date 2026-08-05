@@ -20,7 +20,7 @@ These markdown files act as reusable command recipes that can be followed by any
 ```
 
 ## Skills
-- `skills/obsidian-system-at-a-glance.md` — One-glance operational reference for Obsidian Markdown, Bases, Canvas, and vault-specific constraints
+- `skills/obsidian-system-at-a-glance.md` — One-glance operational reference for Obsidian Markdown, Bases, Canvas, source labels, lecture title conventions, and vault-specific constraints
 - `skills/course-link-aggregation-reference.md` — Reference for extracting and ranking course outgoing inline wikilinks
 
 ## Available Commands
@@ -58,6 +58,8 @@ These markdown files act as reusable command recipes that can be followed by any
 ## Quick Links
 - **Status system:** See `vault-context.md` § Status System
 - **Enrichment rules:** See `vault-context.md` § Atomic Note Rules
+- **Source labels and filename patterns:** See `vault-context.md` § Source note labels and filename patterns
+- **Lecture capture flow:** See `vault-context.md` § Source note labels and filename patterns
 - **Privacy/safety rules:** See `vault-context.md` § Safety and Privacy Rules
 - **Obsidian system reference:** `skills/obsidian-system-at-a-glance.md`
 - **Change log:** `toolkit/automation-log.md`

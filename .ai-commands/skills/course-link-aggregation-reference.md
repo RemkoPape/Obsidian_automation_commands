@@ -8,7 +8,7 @@ The workflow scans a course and associated lectures, fieldwork notes, and assign
 
 Recommended source roots:
 - `4. Individual Source/Lectures/`
-- `4. Individual Source/FIeldwork/`
+- `4. Individual Source/Fieldwork/`
 - `3. Permanent notes/Class assignments/`
 - `2.ProjectNotes/`
 

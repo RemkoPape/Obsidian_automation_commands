@@ -85,6 +85,15 @@ Uplink:
 - Keep atomic note style: single concept, concise, link-first, source-backed.
 - Use wikilinks for internal notes and Markdown links for external URLs.
 
+### Source labels and filename patterns
+- `Lec -` notes use `Lec -# - Lecture title - course code`.
+- `Fieldwork -` notes belong in `4. Individual Source/Fieldwork/`.
+- `Clip -` applies to `Web quick clips/`, `Wikipedia/`, `Youtube/`, and related web-capture subfolders.
+- `RSS -` applies to `RSS feed/`.
+- `Pho -` applies to `Quick capture phone/bookmarks/`.
+- The lecture template / QuickAdd flow should prompt for lecture number, lecture title, and course code when creating a new lecture note.
+- Keep the prefix in the filename and avoid repeating the source type in the rest of the title.
+
 ## 2) Obsidian Bases (`.base` files)
 
 Use Bases when the user asks for database-like filtered views of notes.

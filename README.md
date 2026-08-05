@@ -1,8 +1,8 @@
 # Life Vault — Knowledge Management System
 
 **Owner:** [redacted]  
-**Last Updated:** May 24, 2026  
-**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, Taskforge (android app), Obsidian webclipper,  
+**Last Updated:** August 5, 2026  
+**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, TaskForge (Android app), Obsidian webclipper,  
 **Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
 **Devices:** [[Current laptop specs|Lenovo IdeaPad Slim 5 16IRL8]] (primary) · [[Samsung Galaxy Tab S9]] (visual notes) · [[Google Pixel 7]] (mobile capture) · [[MX Keys S]]
 **Sync:** Syncthing (cross-device vault synchronization)
@@ -50,8 +50,12 @@ Life/
 │   │   └── ProjectMeetings.md
 │   ├── Deliverables notes/               # Deadline-linked output tracking
 │   ├── Peerdraft/                        # Collaborative drafts
-│   ├── Tasks/                            # Project-level task lists captured with 
-|   |                                       quickadd or on phone/tablet Taskforge.
+│   ├── Tasks/                            # Project-level task lists, captured via QuickAdd
+│   │   │                                   or the TaskForge Android/tablet app
+│   │   ├── Quick tasks lists.md          # Inline quick tasks land here (TaskForge)
+│   │   ├── Archive/                      # Completed TaskForge TaskNotes
+│   │   ├── Views/
+│   │   └── Workflows/
 │   └── Thematic notes/                   # Topic deep-dives per project
 │
 ├── 3. Permanent notes/                   # Long-term atomic knowledge base
@@ -78,28 +82,37 @@ Life/
 │   ├── Hikes/                            # Hikes that ive done or planning
 │   ├── Important locations/              # Locations around the world Georeferenced
 │   ├── Important people/                 # Family, friends, authors, etc
+│   ├── Parameter & Variables/            # Physical/scientific parameter reference notes
 │   ├── Quotes/                           # quotes that are nice
 │   ├── Species of Interest/              # Animals and plants that are intersting
 │   ├── Vacation planning/                # Vacations
-│   └── Work/                             # work notes and assignments
+│   ├── Work/                             # work notes and assignments
+│   └── Workout exercises/                # Standardized recurring workout notes
 │
 ├── 4. Individual Source/                 # Source material & references
 │   ├── 4. Individual Source.md           # Overview note
 │   ├── Zotero/                           # Scientific literature notes
-│   │   ├── Zot_author_Title_year.md      # Naming convention: one note per paper
-│   │   ├── Zot_author_Title_year/        # Subfolder for detailed annotations
+│   │   ├── Zot - Title.md                # Naming convention: one note per paper
 │   │   └── PDFs/                         # Stored PDF copies
-│   ├── Lectures/                         # Course & lecture notes
-│   ├── Books read/                       # Book summaries & highlights
-│   ├── FIeldwork/                        # Field campaign notes
-│   ├── Podcasts/                         # Podcast notes
-│   ├── Web quick clips/                  # Fast web captures with Obsidian webclipper
-│   ├── Quick capture phone/              # Mobile quick-capture inbox, using zettelnotes
-│   ├── Movie reviews/                    #
+│   ├── Lectures/                         # Course & lecture notes → `Lec -# - Lecture title - course code.md`
+│   ├── Fieldwork/                        # Field campaign notes → `Fieldwork - Title.md`
+│   ├── Books read/                       # Book summaries & highlights → `Bok - Title.md`
+│   ├── Podcasts/                         # Podcast notes → `Pod - Title.md`
+│   ├── Web quick clips/                  # Fast web captures → `Clip - Title.md`
+│   │   ├── Everything/                   # General web clips → `Clip - Title.md`
+│   │   ├── Wikipedia/                    # Wikipedia captures → `Clip - Title.md`
+│   │   ├── Youtube/                      # YouTube captures → `Clip - Title.md`
+│   │   └── USGS Earthquakes/             # Live earthquake capture target → `Clip - Title.md`
+│   ├── Quick capture phone/              # Mobile quick-capture inbox
+│   │   └── bookmarks/                    # Phone-saved bookmarks → `Pho - Title.md`
+│   ├── RSS feed/                         # Feed of articles, videos, and podcasts → `RSS - Title.md`
+│   ├── Movie reviews/                    # → `Mov - Title.md`
 │   ├── Recipes/                          #
-|   ├── RSS feed/                         # Feed of articles, videos, and podcasts  
-|   |                                       that I follow (e.g. Eon, Nature, BBC) 
-│   ├── RandomSource/                     # Source that does not fit in categories     
+│   ├── RandomSource/                     # Source that does not fit in categories → `Ran - Title.md`
+│   ├── AI chats/                         # Captured AI conversations → `Cht - Title.md`
+│   ├── Data infrastructure/              # Data sources, tools & APIs, portals (web-clipped)
+│   ├── Handwritten-notes/                # Scanned/imported handwritten source notes
+│   └── Source Events/                    # Legacy event-based captures → `Eqk - Title.md`
 │
 ├── 5. Calendar/                          # Time-based organization [PRIVATE]
 │   ├── Google weekly overview.md
@@ -122,11 +135,15 @@ Life/
 ├── Settings/                             # Obsidian config & scripts [PRIVATE]
 ├── Storage/                              # Archive & long-term storage
 ├── Unsorted/                             # Notes pending processing/filing
+├── copilot/                              # GitHub Copilot chat data & memory
+├── AI toolkit/                           # Legacy quick-reference & template scratch space
+│   ├── AI COMMANDS - Quick Reference.md
+│   ├── tag-template-inventory.md
+│   └── templates/
 │
-├── toolkit/                              # Automation tools & templates
-│   ├── AI COMMANDS - Quick Reference.md  # Fast reference for AI commands
-│   ├── automation-log.md                 # Log of all AI/automated changes
-│   └── templates/                        # Note templates (Templater)
+├── toolkit/                              # Automation tools & scripts
+│   ├── automation-log.md                 # Log of all AI/automated changes (canonical)
+│   └── *.ps1 / encoding-*.md             # One-off migration & repair scripts + reports
 │
 └── .ai-commands/                         # AI command system
     ├── README.md                         # This file
@@ -157,11 +174,12 @@ Life/
 - Active project work: `2.ProjectNotes/`
 - Meeting notes, deliverables, task lists, thematic explorations
 - Integrated with work and research MOCs
-- Tasks are tracked with Status and managed through TaskForge and 
+- Tasks are tracked with Status and managed through QuickAdd (desktop) and the TaskForge Android/tablet app (see TaskForge under Supplementary Tools)
 
 ### 4. **Source Management**
 - **Zotero:** Primary bibliography manager (`4. Individual Source/Zotero/`)
 - **Lectures:** Course materials and lecture notes (`4. Individual Source/Lectures/`)
+- **Source labeling:** every source note gets a pre-title label identifying its origin — `Zot -` (Zotero), `Lec -` (lectures), `Fieldwork -` (field campaigns), `Clip -` (web clipper, Wikipedia, YouTube, and other web captures), `RSS -` (RSS feed captures), `Pho -` (phone bookmarks), `Bok -` (books), `Mov -` (movies), `Pod -` (pods), `Ran -` (uncategorized/random), `Eqk -` (earthquake captures), `Cht -` (AI chat captures). Lecture notes use the filename pattern `Lec -# - Lecture title - course code`, and the template/QuickAdd flow should prompt for lecture number, lecture title, and course code during creation.
 
 
 ### 5. **Visual Documentation**
@@ -183,13 +201,13 @@ Life/
 - **OneNote (Samsung Galaxy Tab S9):** Hand-drawn visual notes and sketches using the S Pen; synced into vault via the `OneNote/` folder
 - **Excalidraw:** Embedded vector drawing and diagramming within Obsidian
 - **Google Calendar:** Time management & scheduling
-- **Taskforge**: An android app, that is coupled to obsidian being able to capture and manage tasks and calendar items.
+- **TaskForge**: A 3rd-party Android/tablet companion app (not an Obsidian plugin) coupled to the vault via sync. It writes inline quick tasks straight into `2.ProjectNotes/Tasks/Quick tasks lists.md`, and creates standalone TaskNote files in `2.ProjectNotes/Tasks/` which move to `2.ProjectNotes/Tasks/Archive/` once completed. Automation commands treat TaskForge-originated tasks and TaskNotes as preserve-as-is content (same as other frontmatter fields under "Preserve These Fields").
 - **Obsidian web clipper**: while browsing google chrome and finding a relevant article, video, or anything else. Web clipper allows for quick clipping of the information either highlighted or full page along with all information. This is within certain templates, see `Storage/Templates/Webclipper templates` for Default, Youtube, Tool & application, Data source, Data portal, Wikipedia, and Google maps templates. 
 
 ### 9. **Device Ecosystem & Sync**
 - **Windows PC** — Primary vault editing environment (VS Code + Obsidian)
-- **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review. In addition using taskforge, an easy way to manage and make task notes.
-- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`) and especially zettelnotes for quick notes on the go. In addition using taskforge, an easy way to manage and make task notes.
+- **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review. Also uses TaskForge to manage and create task notes.
+- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`) and especially zettelnotes for quick notes on the go. Also uses TaskForge to manage and create task notes.
 - **Syncthing** — Peer-to-peer file sync across all devices; keeps the vault in sync without a cloud intermediary
 
 ---
@@ -346,6 +364,7 @@ Use only colored circle indicators (never text labels):
 ```yaml
 Status: 🟨  # current status
 ```
+See `Settings/Tags Taxonomy.md` for the full status and tag taxonomy.
 
 ### Privacy & Safety
 - Do not expose: Calendar contents, Settings, API keys, passwords
@@ -387,6 +406,8 @@ Located in `.ai-commands/` for AI-agnostic automation.
 - **`/cite-sources`** — Ensure proper source attribution
 - **`/update-status`** — Maintain note status indicators
 - **`/materialize-stale-links`** — Fix or identify broken links
+- **`/aggregate-course-links`** — Aggregate and output course-related links for a given course
+- **`/update-readmes`** — Keep README-style vault documentation in sync with the current structure
 
 ### Getting Started with AI Commands
 1. See [`vault-context.md`](.ai-commands/vault-context.md) for detailed rules
