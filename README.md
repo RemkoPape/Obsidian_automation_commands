@@ -4,7 +4,7 @@
 **Last Updated:** May 24, 2026  
 **Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, Taskforge (android app), Obsidian webclipper,  
 **Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
-**Devices:** Windows PC (primary) · Samsung Galaxy Tab S9 (visual notes) e· Android Phone (mobile capture)  
+**Devices:** [[Current laptop specs|Lenovo IdeaPad Slim 5 16IRL8]] (primary) · [[Samsung Galaxy Tab S9]] (visual notes) · [[Google Pixel 7]] (mobile capture) · [[MX Keys S]]
 **Sync:** Syncthing (cross-device vault synchronization)
 
 ---

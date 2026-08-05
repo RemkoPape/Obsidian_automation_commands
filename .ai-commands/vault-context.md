@@ -1,7 +1,7 @@
 # AI Workspace Context - Obsidian Vault Documentation
 
 **Vault Name:** Life (Personal Knowledge Management)  
-**Owner:** Remko  
+**Owner:**   
 **Last Updated:** March 12, 2026  
 **Purpose:** Shared AI context for Obsidian note workflows, regardless of model or provider
 
