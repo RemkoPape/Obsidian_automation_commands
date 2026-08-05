@@ -1,5 +1,9 @@
 # Life Vault — Knowledge Management System
 
+This vault is a long-running personal knowledge base built in Obsidian. It is organized as a connected system of atomic notes, maps of content, source material, project notes, and automation helpers so information can be captured once, linked across topics, and reused over time.
+
+The vault is mainly used for study, research, planning, and creative work, with an emphasis on keeping notes small, well-linked, and easy to navigate. It also includes lightweight workflows for source management, task capture, and vault maintenance.
+
 **Owner:** [redacted]  
 **Last Updated:** August 5, 2026  
 **Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, TaskForge (Android app), Obsidian webclipper,  
@@ -367,9 +371,9 @@ Status: 🟨  # current status
 See `Settings/Tags Taxonomy.md` for the full status and tag taxonomy.
 
 ### Privacy & Safety
-- Do not expose: Calendar contents, Settings, API keys, passwords
-- Never analyze personal ID info or sensitive data
-- File names/structure may be referenced, but content is off-limits
+- Do not expose: Calendar contents, Settings, API keys, passwords, or personal ID data
+- Keep sensitive note contents out of public documentation
+- File names and structure may be referenced, but private content is off-limits
 
 ### Logging
 - All meaningful changes → `toolkit/automation-log.md`

@@ -3,7 +3,7 @@ import os
 from collections import Counter, defaultdict
 from datetime import datetime
 
-BASE = r"c:\Users\remko\Documents\Life"
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ROOTS = [
     os.path.join(BASE, "4. Individual Source", "Lectures"),
     os.path.join(BASE, "4. Individual Source", "FIeldwork"),
