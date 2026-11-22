@@ -5,11 +5,11 @@ This vault is a long-running personal knowledge base built in Obsidian. It is or
 The vault is mainly used for study, research, planning, and creative work, with an emphasis on keeping notes small, well-linked, and easy to navigate. It also includes lightweight workflows for source management, task capture, and vault maintenance.
 
 **Owner:** [redacted]  
-**Last Updated:** August 5, 2026  
-**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, TaskForge (Android app), Obsidian webclipper,  
+**Last Updated:** November 22, 2026  
+**Primary Tools:** Obsidian, Zotero, Excalidraw, OneNote, Google Calendar, TaskForge (Android app), Obsidian webclipper, Automate (LlamaLab, Android automation), Zettel Notes (Android app), Garmin Connect, Claude (vault skill + `.ai-commands/`)  
 **Methodology:** Zettelkasten + MOC (Map of Content) + Atomic Notes  
-**Devices:** [[Current laptop specs|Lenovo IdeaPad Slim 5 16IRL8]] (primary) · [[Samsung Galaxy Tab S9]] (visual notes) · [[Google Pixel 7]] (mobile capture) · [[MX Keys S]]
-**Sync:** Syncthing (cross-device vault synchronization)
+**Devices:** [[Current laptop specs|Lenovo IdeaPad Slim 5 16IRL8]] (primary) · [[Samsung Galaxy Tab S9]] (visual notes, fieldwork) · [[Google Pixel 11]] (mobile capture, since Nov 2026, replaced [[Google Pixel 7]]) · [[Garmin Enduro 3]] (health & activity data, since Oct 2026) · [[MX Keys S]]  
+**Sync:** [[Syncthing]] (cross-device vault synchronization; [[Syncthing-Fork]] on Android)
 
 ---
 
@@ -113,8 +113,8 @@ Life/
 │   ├── Movie reviews/                    # → `Mov - Title.md`
 │   ├── Recipes/                          #
 │   ├── RandomSource/                     # Source that does not fit in categories → `Ran - Title.md`
-│   ├── AI chats/                         # Captured AI conversations → `Cht - Title.md`
-│   ├── Data infrastructure/              # Data sources, tools & APIs, portals (web-clipped)
+│   ├── AI chats/                         # Captured AI conversations → `Cht - Title.md` (via /capture-chat)
+│   ├── Data infrastructure/              # Data sources, datasets, tools & APIs, portals (web-clipped, see §10)
 │   ├── Handwritten-notes/                # Scanned/imported handwritten source notes
 │   └── Source Events/                    # Legacy event-based captures → `Eqk - Title.md`
 │
@@ -162,6 +162,7 @@ Life/
 ## Key Systems & Workflows
 
 ### 1. **Zettelkasten (Atomic Knowledge Base)**
+
 - Located in: `3. Permanent notes/Zettelkasten/`
 - One concept per note (ideally 50–80 lines)
 - Status indicators: 🟥 stub | 🟧 seedling | 🟨 fern | 🟩 completed
@@ -169,58 +170,97 @@ Life/
 - Tags for organization (e.g., `#ZettleNotes🗄️`, `#PermanentNotes📝`)
 
 ### 2. **MOC System (Maps of Content)**
+
 - Located in: `1. Areas Interest MOC/` and scattered throughout
 - High-level navigation hubs for related topics
 - Links to atomic notes and other MOCs
 - Used for research areas, work projects, study tracks
 
 ### 3. **Project Tracking**
+
 - Active project work: `2.ProjectNotes/`
 - Meeting notes, deliverables, task lists, thematic explorations
 - Integrated with work and research MOCs
 - Tasks are tracked with Status and managed through QuickAdd (desktop) and the TaskForge Android/tablet app (see TaskForge under Supplementary Tools)
 
 ### 4. **Source Management**
+
 - **Zotero:** Primary bibliography manager (`4. Individual Source/Zotero/`)
 - **Lectures:** Course materials and lecture notes (`4. Individual Source/Lectures/`)
 - **Source labeling:** every source note gets a pre-title label identifying its origin — `Zot -` (Zotero), `Lec -` (lectures), `Fieldwork -` (field campaigns), `Clip -` (web clipper, Wikipedia, YouTube, and other web captures), `RSS -` (RSS feed captures), `Pho -` (phone bookmarks), `Bok -` (books), `Mov -` (movies), `Pod -` (pods), `Ran -` (uncategorized/random), `Eqk -` (earthquake captures), `Cht -` (AI chat captures). Lecture notes use the filename pattern `Lec -# - Lecture title - course code`, and the template/QuickAdd flow should prompt for lecture number, lecture title, and course code during creation.
-
+- **Zotero highlight tracking:** the Zotero note template imports every highlight as a checkbox inside its callout, wrapped in `persist` blocks so ticks survive re-imports (only new highlights are added). A progress line shows "X / Y highlights processed", and a reading Base tracks papers per week (`Date.format("YYYY-[W]WW")`). Trade-off: edits to a highlight in Zotero after import must be fixed by hand in the note.
+- **AI chats:** `/capture-chat` turns a Claude chat into a source note in `4. Individual Source/AI chats/` with tag `Sources📥/AICapture🤖`, key facts and sources, and confirmed to-dos.
 
 ### 5. **Visual Documentation**
+
 - Excalidraw (.`excalidraw.md` files): Field notes, mind maps, diagrams
 - Located in: `6. Excali/`
 - Used for conference presentations, lab exercises, field trips
 
 ### 6. **Time Organization**
+
 - Located in: `5. Calendar/` [Privacy Protected]
 - Daily, weekly, monthly, yearly views
 - Google Calendar integration
 - Structure may be referenced, but content is private
 
 ### 7. **Automation & AI Integration**
+
 - **AI Command System:** Reusable recipes in `.ai-commands/`
 - **Automation Log:** Track all edits in `toolkit/automation-log.md`
+- **Claude vault skill:** the same rules and commands are packaged as an `obsidian-vault` skill for Claude, so Claude chats follow the vault conventions (frontmatter, Status, privacy, tail block) without re-explaining them
+- **QuickAdd user scripts** (desktop + mobile Obsidian):
+    - `morning-checkin.js`, `daily-capture.js`, evening reflection: all start with a date picker (Today / Yesterday evening / Type a date / Pick from existing daily notes), so late-night entries land in the right daily note. The evening reflection writes a separate `highlights` field and copies each highlight into the note's `aliases` for search
+    - `daily-digest.js`: "what happened + what's due" block under `## Capture`, built from the note's own `captures[]`, `learned_log[]`, `task_log[]`; never scans `5. Calendar/` contents
+    - `capture-ai-chat.js`: files the `/capture-chat` output from the clipboard into `4. Individual Source/AI chats/` and logs it
+    - `log-measurement-point.js`: fieldwork GPS logger; grabs coordinates via Map View and appends site ID, thaw depth and notes to a `## GPS Measurement Log` table in the open fieldwork note (built for Svalbard, Janssonhaugen)
+    - News video note script: creates a structured video note (DD-MM-YYYY title, ISO `Date` with time) and opens the newest episode in the external browser
+    - Reschedule overdue tasks: moves overdue Tasks-plugin lines (📅/⏳) and TaskNotes (`Due_date`, `Scheduled`) to today; recurring tasks use `Complete_instances`
+- **Automate flows (Android phone/tablet, run without opening Obsidian):**
+    - Quick capture: widget → text or voice (speech recognition) → written straight into today's daily note under `## Capture`; creates the daily note from a static template if it doesn't exist yet
+    - Syncthing-Fork control: start sync after a capture, wait until complete, stop again to save battery (partly working, see flow notes)
+    - Morning briefing: widget → newest episode of each news podcast → M3U playlist for VLC with per-show time caps, spoken Yr weather, then optionally saves an Obsidian note with audio players and a voice memo or reflection
+    - RSS share capture: share an article from Feeder → link note with frontmatter in the vault inbox (full text still via Web Clipper)
+- **Garmin Health Sync** (community plugin, desktop only): pulls Garmin Connect data (sleep, steps, stress, Body Battery, activities) into daily note frontmatter. "Machine-readable trainings" is on, so `trainings` can be queried with `FLATTEN`. Running my own fork that adds strength-set syncing. Session token lives in plugin data, treat it like a password
+- **Hike notes:** Komoot-to-Obsidian Python script (Playwright) for photos and tour links; considering Garmin as the main hike log source (Physical Activity Importer) with Komoot only adding photos
 
 ### 8. **Supplementary Tools**
+
 - **OneNote (Samsung Galaxy Tab S9):** Hand-drawn visual notes and sketches using the S Pen; synced into vault via the `OneNote/` folder
 - **Excalidraw:** Embedded vector drawing and diagramming within Obsidian
 - **Google Calendar:** Time management & scheduling
 - **TaskForge**: A 3rd-party Android/tablet companion app (not an Obsidian plugin) coupled to the vault via sync. It writes inline quick tasks straight into `2.ProjectNotes/Tasks/Quick tasks lists.md`, and creates standalone TaskNote files in `2.ProjectNotes/Tasks/` which move to `2.ProjectNotes/Tasks/Archive/` once completed. Automation commands treat TaskForge-originated tasks and TaskNotes as preserve-as-is content (same as other frontmatter fields under "Preserve These Fields").
-- **Obsidian web clipper**: while browsing google chrome and finding a relevant article, video, or anything else. Web clipper allows for quick clipping of the information either highlighted or full page along with all information. This is within certain templates, see `Storage/Templates/Webclipper templates` for Default, Youtube, Tool & application, Data source, Data portal, Wikipedia, and Google maps templates. 
+- **Obsidian web clipper**: while browsing google chrome and finding a relevant article, video, or anything else. Web clipper allows for quick clipping of the information either highlighted or full page along with all information. This is within certain templates, see `Storage/Templates/Webclipper templates` for Default, Youtube, Tool & application, Data source, Data portal, Wikipedia, and Google maps templates.
 
 ### 9. **Device Ecosystem & Sync**
+
 - **Windows PC** — Primary vault editing environment (VS Code + Obsidian)
 - **Samsung Galaxy Tab S9** — Visual/handwritten notes via OneNote and S Pen; Obsidian mobile for quick review. Also uses TaskForge to manage and create task notes.
-- **Android Phone** — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`) and especially zettelnotes for quick notes on the go. Also uses TaskForge to manage and create task notes.
+- **Android Phone** ([[Google Pixel 11]]) — Mobile quick-capture via Obsidian mobile (`Quick capture phone/`) and especially Zettel Notes for quick notes and webpage bookmarks on the go. Also uses TaskForge to manage and create task notes, and Automate for headless capture and the morning briefing.
+- **[[Garmin Enduro 3]]** — Health and activity data, synced to Garmin Connect and into daily notes through Garmin Health Sync on the laptop.
 - **Syncthing** — Peer-to-peer file sync across all devices; keeps the vault in sync without a cloud intermediary
+
+### 10. **Data Infrastructure (web clipping workflow)**
+
+- Located in: `4. Individual Source/Data infrastructure/` (full workflow in its own README)
+- **Core principle:** clipping is not storing content, it creates an entry point into the knowledge system. Avoids random link dumping, duplicate notes and unstructured clips
+- **Pipeline:** `Source (website) → Dataset / Tool → Project → Knowledge (Zettelkasten)`
+- **Tools:** Obsidian Web Clipper (`{{title}}`, `{{url}}`, `{{content}}`, `{{highlights}}`), Templater / Clipper templates, then manual refinement in Obsidian
+- **Clipping types:**
+    1. **Data Source** (most common): data portals, map viewers, APIs, download platforms. Template: `Data Source`
+    2. **Dataset**: a specific dataset that is identified or used. Always linked `Dataset → Data Source`
+    3. **Tool / Script**: GitHub repos, APIs, processing scripts. Always linked `Tool → Dataset → Project`
 
 ---
 
 ## Obsidian Plugins
 
-*Last verified against `.obsidian/community-plugins.json` and `.obsidian/core-plugins.json` on August 5, 2026.*
+_Last verified against `.obsidian/community-plugins.json` and `.obsidian/core-plugins.json` on August 5, 2026. Garmin Health Sync was added later and has not been re-verified against the config; run `/update-readmes` in VS Code to recount._
+
+_In development: **Link Target Switch**, my own plugin to choose Web viewer vs external browser per link click, planned for the community plugin directory via GitHub._
 
 ### Community Plugins — Enabled (42)
+
 1. **Dataview** — Query and display vault data programmatically; don't use it that much anymore, as it is replaced with the Bases core plugin
 2. **Templater** — Advanced template automation with JavaScript
 3. **Tasks** — Task tracking and management within notes
@@ -259,18 +299,19 @@ Life/
 36. **Custom Note Width** — Per-note line-width adjustment
 37. **Various Complements** — IDE-style word auto-completion
 38. **Kindle Highlights** — Sync Kindle book highlights via Amazon login or a My Clippings file
-39. **Todoist Sync** — Two-way sync of tasks with Todoist
+39. **Todoist Sync** — Two-way sync of tasks with Todoist 39b. **Garmin Health Sync** — Garmin Connect data into daily note frontmatter (added Oct 2026, own fork with strength sets; desktop only)
 40. **Dynamic Outline** — Live outline with search
 41. **Zotero Integration** (Zotero Desktop Connector) — Integrated bibliography management
 42. **Ink** — listed as enabled in `community-plugins.json`, but there is no matching folder under `.obsidian/plugins/`, so Obsidian silently skips it. Likely a leftover config entry from a removed/renamed plugin — worth checking Community Plugins settings and removing the stale entry if confirmed unused.
 
 ### Community Plugins — Installed but currently disabled (21)
-These have plugin folders in `.obsidian/plugins/` but are **not** in the enabled list, so they're off right now:
-Copilot, Homepage, Global Hotkeys, Recipe view, Obsidian LiveSync, Plugin Update Tracker, Projects, Timeline, Pane Relief, Peerdraft, Pexels Banner, Remotely Save, Sheet Plus, TaskNotes Workflows, Text Extractor, Timelines Revamped, Timelive, Obsidian Banners, Metadata Hider, Calendar, Excel
 
-*(Several of these have no `manifest.json` and may be partial/broken installs rather than intentional disables — worth a manual check in Obsidian's Community Plugins list if you want them cleaned up.)*
+These have plugin folders in `.obsidian/plugins/` but are **not** in the enabled list, so they're off right now: Copilot, Homepage, Global Hotkeys, Recipe view, Obsidian LiveSync, Plugin Update Tracker, Projects, Timeline, Pane Relief, Peerdraft, Pexels Banner, Remotely Save, Sheet Plus, TaskNotes Workflows, Text Extractor, Timelines Revamped, Timelive, Obsidian Banners, Metadata Hider, Calendar, Excel
+
+_(Several of these have no `manifest.json` and may be partial/broken installs rather than intentional disables — worth a manual check in Obsidian's Community Plugins list if you want them cleaned up.)_
 
 ### Core Plugins (Enabled)
+
 - File Explorer
 - Global Search
 - Quick Switcher
@@ -300,6 +341,7 @@ Copilot, Homepage, Global Hotkeys, Recipe view, Obsidian LiveSync, Plugin Update
 - Bases
 
 ### Core Plugins (Disabled)
+
 - Note Composer
 - ZK Prefixer
 - Random Note
@@ -313,83 +355,120 @@ Copilot, Homepage, Global Hotkeys, Recipe view, Obsidian LiveSync, Plugin Update
 Scope: template files only (`*template*.md`), and tags listed below are only frontmatter tags defined in those template files.
 
 ### Template-Defined Tags (frontmatter only)
+
 Total unique tags: 41
 
-| Tag 1                              | Tag 2                      | Tag 3                               |
-| ---------------------------------- | -------------------------- | ----------------------------------- |
-| `{{tags}} (1)`                     | `⏲️HistoricalTimeline (1)` | `Application-tools🛠️ (1)`          |
-| `Art🎨 (1)`                        | `Assignment📓 (1)`         | `Companies🏭 (2)`                   |
-| `ConstructionMaterial🏗️ (1)`      | `Country🏝️ (1)`           | `Course🏫 (1)`                      |
-| `Elements🧪 (1)`                   | `Events🎟️ (1)`            | `excalidraw (1)`                    |
-| `Fieldwork🔨 (1)`                  | `Foldernote📂 (2)`         | `Games🎮 (1)`                       |
-| `GoogleEvent🎟️ (1)`               | `GoogleMeeting💼 (1)`      | `Hikes🥾 (1)`                       |
-| `Lectures🏛️ (1)`                  | `Location📍 (1)`           | `Meetings💼 (1)`                    |
-| `MOCS🌎 (1)`                       | `Mountain⛰️ (2)`           | `OneNote📝 (1)`                     |
-| `Overviews👁️ (1)`                 | `People🙍 (1)`             | `PermanentNotes📝 (2)`              |
-| `ProjectPlanning (1)`              | `RandomNotes🎲 (1)`        | `Recipes🍗 (1)`                     |
-| `Setting⚙️ (1)`                    | `Sources📥/Books📚 (1)`    | `Sources📥/InternetClippings🌐 (4)` |
-| `Sources📥/movies🍿 (1)`           | `Sources📥/Podcasts🎧 (1)` | `Sources📥/Random🎲 (1)`            |
-| `Sources📥/ResearchArticles📜 (1)` | `Species🐂 (1)`            | `SpeciesGroup🐂 (1)`                |
-| `Vacations🛫 (1)`                  | `ZettleNotes🗄️ (2)`       |                                     |
+|Tag 1|Tag 2|Tag 3|
+|---|---|---|
+|`{{tags}} (1)`|`⏲️HistoricalTimeline (1)`|`Application-tools🛠️ (1)`|
+|`Art🎨 (1)`|`Assignment📓 (1)`|`Companies🏭 (2)`|
+|`ConstructionMaterial🏗️ (1)`|`Country🏝️ (1)`|`Course🏫 (1)`|
+|`Elements🧪 (1)`|`Events🎟️ (1)`|`excalidraw (1)`|
+|`Fieldwork🔨 (1)`|`Foldernote📂 (2)`|`Games🎮 (1)`|
+|`GoogleEvent🎟️ (1)`|`GoogleMeeting💼 (1)`|`Hikes🥾 (1)`|
+|`Lectures🏛️ (1)`|`Location📍 (1)`|`Meetings💼 (1)`|
+|`MOCS🌎 (1)`|`Mountain⛰️ (2)`|`OneNote📝 (1)`|
+|`Overviews👁️ (1)`|`People🙍 (1)`|`PermanentNotes📝 (2)`|
+|`ProjectPlanning (1)`|`RandomNotes🎲 (1)`|`Recipes🍗 (1)`|
+|`Setting⚙️ (1)`|`Sources📥/Books📚 (1)`|`Sources📥/InternetClippings🌐 (4)`|
+|`Sources📥/movies🍿 (1)`|`Sources📥/Podcasts🎧 (1)`|`Sources📥/Random🎲 (1)`|
+|`Sources📥/ResearchArticles📜 (1)`|`Species🐂 (1)`|`SpeciesGroup🐂 (1)`|
+|`Vacations🛫 (1)`|`ZettleNotes🗄️ (2)`||
 
 ### Template Files
+
 Total: 65
 
-| Template 1 | Template 2 | Template 3 |
-| --- | --- | --- |
-| `3. Permanent notes/Zettelkasten/new concept template.md` | `Storage/__Templates/Article Template.md` | `Storage/__Templates/Cabin, Refugio, Camping etc stays Template.md` |
-| `Storage/__Templates/Geomorphologic Landform.md` | `Storage/__Templates/Parameter & Variable Template.md` | `6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md` |
-| `Random dump folder/Directory Template.md` | `Storage/__Templates/__Templates.md` | `Storage/__Templates/Application or tools Template.md` |
-| `Storage/__Templates/Art Template.md` | `Storage/__Templates/Building material Template.md` | `Storage/__Templates/Chemical element template.md` |
-| `Storage/__Templates/Companies Template.md` | `Storage/__Templates/Country template.md` | `Storage/__Templates/Course Template.md` |
-| `Storage/__Templates/Fieldworks template.md` | `Storage/__Templates/Games Template.md` | `Storage/__Templates/Hiking template.md` |
-| `Storage/__Templates/Historical Event Template.md` | `Storage/__Templates/IcsMeetingNote Template.md` | `Storage/__Templates/Lecture note Template.md` |
-| `Storage/__Templates/Location Template.md` | `Storage/__Templates/Meeting general note template.md` | `Storage/__Templates/Meeting note Template.md` |
-| `Storage/__Templates/MOC Template.md` | `Storage/__Templates/Monthly Template.md` | `Storage/__Templates/Mountain Grouping template.md` |
-| `Storage/__Templates/Mountain Template.md` | `Storage/__Templates/New Template.md` | `Storage/__Templates/No Template.md` |
-| `Storage/__Templates/Obsidian Folder Template.md` | `Storage/__Templates/Overview note Template.md` | `Storage/__Templates/Periods of History template.md` |
-| `Storage/__Templates/Person Template.md` | `Storage/__Templates/Political party template.md` | `Storage/__Templates/Project Note Template.md` |
-| `Storage/__Templates/Project Template.md` | `Storage/__Templates/Quote Template.md` | `Storage/__Templates/Random note template.md` |
-| `Storage/__Templates/Recipe Template.md` | `Storage/__Templates/Settings Template.md` | `Storage/__Templates/Simple Assignment template.md` |
-| `Storage/__Templates/Sources/Book review Template.md` | `Storage/__Templates/Sources/Movie Template.md` | `Storage/__Templates/Sources/OneNote Template.md` |
-| `Storage/__Templates/Sources/Podcasts Template.md` | `Storage/__Templates/Sources/Random Source Template.md` | `Storage/__Templates/Sources/ZoteroNote Template.md` |
-| `Storage/__Templates/Species group template.md` | `Storage/__Templates/Species Template.md` | `Storage/__Templates/Task Template.md` |
-| `Storage/__Templates/TasksNotes template.md` | `Storage/__Templates/Template simple company.md` | `Storage/__Templates/Thematic Notes Project Template.md` |
-| `Storage/__Templates/Vacation Template.md` | `Storage/__Templates/Yearly Template.md` | `Storage/__Templates/Zettle Template.md` |
-| `Unsorted/Bug Template.md` | `Unsorted/Story template.md` |  |
+|Template 1|Template 2|Template 3|
+|---|---|---|
+|`3. Permanent notes/Zettelkasten/new concept template.md`|`Storage/__Templates/Article Template.md`|`Storage/__Templates/Cabin, Refugio, Camping etc stays Template.md`|
+|`Storage/__Templates/Geomorphologic Landform.md`|`Storage/__Templates/Parameter & Variable Template.md`|`6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md`|
+|`Random dump folder/Directory Template.md`|`Storage/__Templates/__Templates.md`|`Storage/__Templates/Application or tools Template.md`|
+|`Storage/__Templates/Art Template.md`|`Storage/__Templates/Building material Template.md`|`Storage/__Templates/Chemical element template.md`|
+|`Storage/__Templates/Companies Template.md`|`Storage/__Templates/Country template.md`|`Storage/__Templates/Course Template.md`|
+|`Storage/__Templates/Fieldworks template.md`|`Storage/__Templates/Games Template.md`|`Storage/__Templates/Hiking template.md`|
+|`Storage/__Templates/Historical Event Template.md`|`Storage/__Templates/IcsMeetingNote Template.md`|`Storage/__Templates/Lecture note Template.md`|
+|`Storage/__Templates/Location Template.md`|`Storage/__Templates/Meeting general note template.md`|`Storage/__Templates/Meeting note Template.md`|
+|`Storage/__Templates/MOC Template.md`|`Storage/__Templates/Monthly Template.md`|`Storage/__Templates/Mountain Grouping template.md`|
+|`Storage/__Templates/Mountain Template.md`|`Storage/__Templates/New Template.md`|`Storage/__Templates/No Template.md`|
+|`Storage/__Templates/Obsidian Folder Template.md`|`Storage/__Templates/Overview note Template.md`|`Storage/__Templates/Periods of History template.md`|
+|`Storage/__Templates/Person Template.md`|`Storage/__Templates/Political party template.md`|`Storage/__Templates/Project Note Template.md`|
+|`Storage/__Templates/Project Template.md`|`Storage/__Templates/Quote Template.md`|`Storage/__Templates/Random note template.md`|
+|`Storage/__Templates/Recipe Template.md`|`Storage/__Templates/Settings Template.md`|`Storage/__Templates/Simple Assignment template.md`|
+|`Storage/__Templates/Sources/Book review Template.md`|`Storage/__Templates/Sources/Movie Template.md`|`Storage/__Templates/Sources/OneNote Template.md`|
+|`Storage/__Templates/Sources/Podcasts Template.md`|`Storage/__Templates/Sources/Random Source Template.md`|`Storage/__Templates/Sources/ZoteroNote Template.md`|
+|`Storage/__Templates/Species group template.md`|`Storage/__Templates/Species Template.md`|`Storage/__Templates/Task Template.md`|
+|`Storage/__Templates/TasksNotes template.md`|`Storage/__Templates/Template simple company.md`|`Storage/__Templates/Thematic Notes Project Template.md`|
+|`Storage/__Templates/Vacation Template.md`|`Storage/__Templates/Yearly Template.md`|`Storage/__Templates/Zettle Template.md`|
+|`Unsorted/Bug Template.md`|`Unsorted/Story template.md`||
 
 ---
 
 ## Core Principles & Rules
 
 ### Atomic Note Standards
+
 - **Scope:** One idea per note
 - **Length:** 50–80 lines (ideal); max 100 lines
 - **Scannability:** Readable in one viewport
 - **Linking:** Wikilinks preferred over duplication
 
 ### Citing & Sourcing
+
 - New factual claims → cite [[Zotero]], [[Lectures]], or specific sources
 - Use `vault-context.md` for enrichment & condensing workflows
 - Update note status after significant additions
 
 ### Status Tagging
-Use only colored circle indicators (never text labels):
+
+Status is an **emoji field only** — never use text labels (e.g. `done`/`Done`). Always use the bare emoji scalar:
+
 ```yaml
-Status: 🟨  # current status
+Status: 🟩
 ```
+
+**Main statuses:**
+
+|Emoji|Meaning|
+|---|---|
+|🟥|not processed|
+|🟨|Almost Finished|
+|🟩|Done|
+|🟧|In Progress|
+
+**TaskForge also uses:**
+
+|Emoji|Meaning|
+|---|---|
+|❌|Cancelled|
+|⬛|Not processed|
+|🟪|Ready|
+|🟦|To Do|
+|⏰|planned|
+|🟫|deferred / postponed|
+|⬜|someday / maybe|
+
+**Zotero paper notes** (`4. Individual Source/Zotero/`) are the exception: Status follows highlight-processing progress, not word count. 0% ticked → 🟥, 1–49% → 🟧, 50–99% → 🟨, 100% → 🟩 (`#task` lines and `#### Todo` are not counted).
+
 See `Settings/Tags Taxonomy.md` for the full status and tag taxonomy.
 
+### To-dos inside notes
+
+To-dos go under a `#### Todo` heading in Tasks format: `- [ ] #task description`, with a priority emoji only when warranted (blank = normal, 🔼 high, ⏫ very high) and a due date `📅 YYYY-MM-DD`. TaskNotes use the vault's own property names: `Due_date`, `Scheduled`, `Complete` (single tasks) and `Complete_instances` (recurring tasks).
+
 ### Privacy & Safety
+
 - Do not expose: Calendar contents, Settings, API keys, passwords, or personal ID data
 - Keep sensitive note contents out of public documentation
 - File names and structure may be referenced, but private content is off-limits
+- **Fail-safe for coding agents** (VS Code Copilot, Claude Code): if sensitive content turns up mid-task, the agent cancels the command, adds the path to the ignore file (`.aiignore`, `.copilotignore` or `.claudeignore`) and reports it by path only
+- Plugin tokens (e.g. Garmin Health Sync session token) count as credentials
 
 ### Logging
+
 - All meaningful changes → `toolkit/automation-log.md`
 - Include: date, note title, type of change, reason
 - Essential for tracking automation and maintaining audit trail
-
 
 ### Research Knowledge Workflow
 
@@ -398,13 +477,13 @@ Scientific literature is treated as a dynamic knowledge source rather than a sta
 Paper → Zotero → Annotation → Literature Note → Permanent Notes → MOCs → Synthesis → Writing
 
 #### Workflow Stages
+
 - Capture: Papers, lectures, web articles, and field notes are collected through Zotero, web clipper, and quick-capture systems.
-	- Annotation: Literature is annotated by category such as background, methods, results, discussion, and key concepts. Annotation comments frequently contain direct wikilinks to related permanent notes.
+    - Annotation: Literature is annotated by category such as background, methods, results, discussion, and key concepts. Annotation comments frequently contain direct wikilinks to related permanent notes.
 - Processing: [[Literature note]] summarize and structure the source material while extracting important concepts, mechanisms, and relationships.
 - Knowledge Extraction: Reusable ideas are transformed into [[Permanent notes|Evergreen atomic note]] notes within the [[Zettelkasten]] system.
 - Synthesis: Multiple papers are connected through thematic [[MOCK|moc]], synthesis notes, and project notes to identify broader patterns, contradictions, and research directions.
-- Output: Knowledge is applied in thesis work, scientific reviews, reports, presentations, fieldwork preparation, and long-term research projects.
-The system emphasizes semantic linking, concept reuse, and gradual knowledge accumulation across disciplines rather than isolated note storage.
+- Output: Knowledge is applied in thesis work, scientific reviews, reports, presentations, fieldwork preparation, and long-term research projects. The system emphasizes semantic linking, concept reuse, and gradual knowledge accumulation across disciplines rather than isolated note storage.
 
 ---
 
@@ -413,6 +492,7 @@ The system emphasizes semantic linking, concept reuse, and gradual knowledge acc
 Located in `.ai-commands/` for AI-agnostic automation.
 
 ### Available Commands
+
 - **`/enrich-note`** — Add context and wikilinks to Zettelkasten notes
 - **`/condense-note`** — Restructure and remove redundancy
 - **`/find-related`** — Locate connected notes via semantic search
@@ -422,13 +502,16 @@ Located in `.ai-commands/` for AI-agnostic automation.
 - **`/materialize-stale-links`** — Fix or identify broken links
 - **`/aggregate-course-links`** — Aggregate and output course-related links for a given course
 - **`/update-readmes`** — Keep README-style vault documentation in sync with the current structure
+- **`/update-status Zotero`** — Bulk mode: recalculates Status for every paper note in `4. Individual Source/Zotero/` from ticked highlights, with a preview before writing
+- **`/complete-video-note`** — Clean up raw shorthand notes taken while watching a video (template header untouched), resize image embeds to `|500` on their own line, and append a summary paragraph under a `---` divider
+- **`/capture-chat`** — Turn an AI chat into a source note for `4. Individual Source/AI chats/` (see Source Management)
 
 ### Getting Started with AI Commands
-1. See [`vault-context.md`](.ai-commands/vault-context.md) for detailed rules
+
+1. See [`vault-context.md`](https://claude.ai/chat/.ai-commands/vault-context.md) for detailed rules
 2. Open a command file from `.ai-commands/commands/`
 3. Provide your note title and specific challenge
 4. Commands will follow vault conventions and log results
-
 
 ---
 
@@ -445,13 +528,12 @@ This file defines startup instructions for Copilot in this workspace, including 
 
 to apply vault rules consistently at the start of each session.
 
-
 ---
 
 ## Key Contact & Reference Points
+
 - **Personal MOCs:** `1. Areas Interest MOC/`
 - **Zettelkasten:** `3. Permanent notes/Zettelkasten/`
 - **Zotero Library:** `4. Individual Source/Zotero/`
 - **Automation Log:** `toolkit/automation-log.md`
 - **Vault Rules:** `.ai-commands/vault-context.md`
-

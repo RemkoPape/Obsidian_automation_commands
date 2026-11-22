@@ -2,7 +2,7 @@
 
 **Vault Name:** Life (Personal Knowledge Management)  
 **Owner:**   
-**Last Updated:** August 5, 2026  
+**Last Updated:** November 22, 2026  
 **Purpose:** Shared AI context for Obsidian note workflows, regardless of model or provider
 
 ---
@@ -46,7 +46,8 @@ Life/
 │   ├── Quick capture phone/bookmarks/  # Pho - Title.md
 │   ├── RSS feed/                     # RSS - Title.md
 │   ├── Source Events/                # Eqk - Title.md
-│   └── AI chats/                     # Cht - Title.md
+│   ├── Data infrastructure/          # Data Source / Dataset / Tool clips (see Data Infrastructure)
+│   └── AI chats/                     # Cht - Title.md (via /capture-chat)
 ├── 5. Calendar/                      # Private; structure may be referenced, content should not be analyzed
 ├── 6. Excali/
 ├── General Overview of Vault/
@@ -109,6 +110,17 @@ For Zettelkasten notes, use:
 - > 200 words → 🟩
 
 Use line count for enrichment decisions and word count for `Status` updates.
+
+### Exception: Zotero paper notes
+For notes in `4. Individual Source/Zotero/`, `Status` reflects highlight-processing progress, not word count. Count `- [ ]` / `- [x]` checkboxes (also inside callouts, `> - [ ]`) in the Annotations, Notes/Comments🖤, References/Quotes🔗 and Definitions🟠 sections. Ignore lines with `#task` and anything under `#### Todo`.
+- 0% ticked → 🟥 (also when there are no checkboxes)
+- 1-49% → 🟧
+- 50-99% → 🟨
+- 100% → 🟩
+
+Log the measure as `{done}/{total} highlights ({percent}%)`. `/update-status Zotero` runs this for all paper notes at once, with a preview first.
+
+The Zotero note template imports each highlight as a checkbox inside its callout, wrapped in `persist` blocks so ticks survive re-imports. Do not remove the `persist` tags or untick boxes during automated passes.
 Keep `Settings/Tags Taxonomy.md` in sync with these labels and statuses.
 
 **Formatting rule:**
@@ -187,6 +199,11 @@ Keep the property key on its own line and keep the linked value quoted inside th
 4. Any file containing API keys, tokens, client secrets, passwords, or OAuth credentials
 5. `3. Permanent notes/Zettelkasten/Personal information` or files containing ID / driver license / similar sensitive personal data
 6. `5. Calendar/` contents
+7. `3. Permanent notes/Important people/` contents
+8. Plugin session tokens and data files (e.g. Garmin Health Sync plugin data)
+
+### Fail-safe for coding agents
+When working with real file access (VS Code Copilot, Claude Code, scripts): if sensitive content turns up mid-task, stop and cancel the command immediately. Add the path to the agent's ignore file (`.aiignore` at the vault root by default, `.copilotignore` for Copilot, `.claudeignore` for Claude Code) and report what was found by path and purpose only, never content.
 
 ### Allowed behavior
 - You may reference these file names or their purpose
@@ -213,6 +230,16 @@ For generated concept notes, keep this block as the final part of the note:
 - `**Opposite**:`
 - `**Future**:`
 - `**Reference**:`
+
+Templates that write these labels without bold (e.g. `Application or tools Template.md`: `Similar:`, `Opposite:`, `Future:`, `Reference:`) keep their own formatting. Match the template the note was made from.
+
+### To-dos inside notes
+Write to-dos under a `#### Todo` heading in Tasks format:
+```markdown
+#### Todo
+- [ ] #task description 🔼 📅 2026-12-01
+```
+Priority emoji only when warranted (blank = normal, 🔼 high, ⏫ very high). Always add an estimated due date, or the user's timeframe if given. Place the block before the tail block.
 
 ### Obsidian quick reference
 - See `skills/obsidian-system-at-a-glance.md` for one-glance operational guidance on Markdown, Bases, and Canvas behavior.
@@ -263,6 +290,33 @@ TaskForge is a 3rd-party Android/tablet companion app — **not an Obsidian plug
 - Do not apply Zettelkasten atomic-note rules (length/status thresholds) to TaskForge TaskNotes; they follow their own task lifecycle instead.
 - Quick tasks inside `Quick tasks lists.md` may be interleaved with non-TaskForge tasks — do not reorder or deduplicate that file without being asked.
 
+### TaskNotes property names
+TaskNotes in this vault use custom property names, not the plugin defaults: `Due_date` (not `due`), `Scheduled` (not `scheduled`), `Status: 🟩` plus `Complete` for done single tasks, and `Complete_instances` (list of unquoted dates) for recurring tasks such as workouts. Match these case-insensitively in scripts.
+
+---
+
+## Data Infrastructure
+
+Web clips of external data live in `4. Individual Source/Data infrastructure/`. Clipping creates an entry point into the knowledge system, not a stored copy.
+
+Pipeline: `Source (website) → Dataset / Tool → Project → Knowledge (Zettelkasten)`
+
+| Type | Used for | Link rule |
+|---|---|---|
+| Data Source | data portals, map viewers, APIs, download platforms (template `Data Source`) | entry point |
+| Dataset | a specific dataset that is identified or used | `Dataset → Data Source` |
+| Tool / Script | GitHub repos, APIs, processing scripts | `Tool → Dataset → Project` |
+
+Avoid duplicate notes: check for an existing Data Source note before creating a new one.
+
+---
+
+## Automation Scripts (context for AI edits)
+
+- **QuickAdd user scripts:** `morning-checkin.js`, `daily-capture.js`, evening reflection, `daily-digest.js`, `capture-ai-chat.js`, `log-measurement-point.js`, news video note script, reschedule overdue tasks. Daily-note macros share a date picker (Today / Yesterday evening / Type a date / Pick from existing daily notes). `daily-digest.js` must never scan `5. Calendar/` contents beyond its own target note.
+- **Automate (Android):** quick text/voice capture straight into the daily note, Syncthing-Fork start/stop, morning briefing (podcasts + weather → optional briefing note), RSS share capture from Feeder. These write files directly, so their output may arrive without Obsidian running.
+- **Garmin Health Sync:** writes Garmin data into daily note frontmatter (inside `5. Calendar/`, so private). Do not analyze it unless the user explicitly points to it.
+
 ---
 
 ## Command Principles
@@ -278,6 +332,10 @@ Primary commands:
 - `/cite-sources`
 - `/link-existing`
 - `/materialize-stale-links`
+- `/update-readmes`
+- `/complete-video-note`
+- `/capture-chat`
+- `/update-status Zotero` (bulk mode)
 
 Each command should:
 1. Read this file first when needed
