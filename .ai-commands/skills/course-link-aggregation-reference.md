@@ -13,7 +13,7 @@ Recommended source roots:
 - `2.ProjectNotes/`
 
 Recommended output root:
-- `Random dump folder/Course Study/`
+- `3. Permanent notes/Courses/`
 
 ## 2) What Counts as an Outgoing Link
 
@@ -122,7 +122,7 @@ Privacy note about people:
 - Only inline `[[...]]` links are counted.
 - Normalization strips alias and heading segments correctly.
 - Ranking is frequency descending with alphabetical tie-break.
-- Output note is written in `Random dump folder/Course Study/`.
+- Output note is written in `3. Permanent notes/Courses/`.
 - Command execution logs edits in `toolkit/automation-log.md`.
 
 Additional validation for filters:

@@ -10,7 +10,7 @@ ROOTS = [
     os.path.join(BASE, "3. Permanent notes", "Class assignments"),
     os.path.join(BASE, "2.ProjectNotes"),
 ]
-OUTPUT = os.path.join(BASE, "Random dump folder", "Course Study", "GEO4432 - Outgoing Links Index.md")
+OUTPUT = os.path.join(BASE, "3. Permanent notes", "Courses", "GEO4432 - Outgoing Links Index.md")
 LOG = os.path.join(BASE, "toolkit", "automation-log.md")
 COURSE = "GEO4432 - The Surface Energy Balance in Cold Environments"
 COURSE_LINK = f"[[{COURSE}]]"
@@ -142,7 +142,7 @@ log_lines.append(f'**Changes:**')
 log_lines.append(f'- Scanned {len(files)} source notes')
 log_lines.append(f'- Counted {len(raw_links)} inline wikilink occurrences')
 log_lines.append(f'- Ranked {len(counts)} unique normalized link targets')
-log_lines.append(f'- Wrote aggregation note to [[Random dump folder/Course Study/GEO4432 - Outgoing Links Index]]')
+log_lines.append(f'- Wrote aggregation note to [[3. Permanent notes/Courses/GEO4432 - Outgoing Links Index]]')
 log_lines.append(f'**Scope:** default roots')
 with open(LOG, 'a', encoding='utf-8') as fh:
     fh.write('\n'.join(log_lines))

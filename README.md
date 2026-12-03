@@ -135,10 +135,11 @@ Life/
 │
 ├── General Overview of Vault/            # Meta-documentation of the vault system
 ├── OneNote/                              # Imported or mirrored OneNote content
-├── Random dump folder/                   # Unsorted quick-capture area
+├── Inbox/                                # Default location for new notes; process & file regularly
+├── Private/                              # Sensitive personal documents [PRIVATE — never analyze]
 ├── Settings/                             # Obsidian config & scripts [PRIVATE]
 ├── Storage/                              # Archive & long-term storage
-├── Unsorted/                             # Notes pending processing/filing
+│   └── Documents/                        # Binary files: Avans, WUR, UiO courses, Thesis, School, Books & reports, Admin
 ├── copilot/                              # GitHub Copilot chat data & memory
 ├── AI toolkit/                           # Legacy quick-reference & template scratch space
 │   ├── AI COMMANDS - Quick Reference.md
@@ -352,55 +353,60 @@ _(Several of these have no `manifest.json` and may be partial/broken installs ra
 
 ## Tags and Templates
 
-Scope: template files only (`*template*.md`), and tags listed below are only frontmatter tags defined in those template files.
+Scope: every `.md` file in the Templater folder `Storage/__Templates/` (including `Sources/`) plus `3. Permanent notes/Zettelkasten/new concept template.md`. Tags are frontmatter tags defined in those templates. Last regenerated 2026-12-03.
 
 ### Template-Defined Tags (frontmatter only)
 
-Total unique tags: 41
+Total unique tags: 49
 
 |Tag 1|Tag 2|Tag 3|
 |---|---|---|
 |`{{tags}} (1)`|`⏲️HistoricalTimeline (1)`|`Application-tools🛠️ (1)`|
-|`Art🎨 (1)`|`Assignment📓 (1)`|`Companies🏭 (2)`|
-|`ConstructionMaterial🏗️ (1)`|`Country🏝️ (1)`|`Course🏫 (1)`|
-|`Elements🧪 (1)`|`Events🎟️ (1)`|`excalidraw (1)`|
-|`Fieldwork🔨 (1)`|`Foldernote📂 (2)`|`Games🎮 (1)`|
-|`GoogleEvent🎟️ (1)`|`GoogleMeeting💼 (1)`|`Hikes🥾 (1)`|
-|`Lectures🏛️ (1)`|`Location📍 (1)`|`Meetings💼 (1)`|
+|`Art🎨 (1)`|`Assignment📓 (2)`|`Cabin/Refugio (1)`|
+|`Camping (1)`|`Companies🏭 (2)`|`ConstructionMaterial🏗️ (1)`|
+|`Country🏝️ (1)`|`Course🏫 (1)`|`draft (1)`|
+|`Elements🧪 (1)`|`Events🎟️ (1)`|`Foldernote📂 (2)`|
+|`Games🎮 (1)`|`GoogleMeeting💼 (1)`|`hike-option (1)`|
+|`Hikes🥾 (1)`|`Hotel/Hostel (1)`|`landform🏜️ (1)`|
+|`Lectures🏛️ (1)`|`Location📍 (1)`|`Meetings💼 (2)`|
 |`MOCS🌎 (1)`|`Mountain⛰️ (2)`|`OneNote📝 (1)`|
-|`Overviews👁️ (1)`|`People🙍 (1)`|`PermanentNotes📝 (2)`|
+|`Overviews👁️ (1)`|`OwnPublications📢 (1)`|`Parameter-Variable (1)`|
+|`People🙍 (1)`|`PermanentNotes📝 (2)`|`ProjectNote🧮 (1)`|
 |`ProjectPlanning (1)`|`RandomNotes🎲 (1)`|`Recipes🍗 (1)`|
-|`Setting⚙️ (1)`|`Sources📥/Books📚 (1)`|`Sources📥/InternetClippings🌐 (4)`|
-|`Sources📥/movies🍿 (1)`|`Sources📥/Podcasts🎧 (1)`|`Sources📥/Random🎲 (1)`|
-|`Sources📥/ResearchArticles📜 (1)`|`Species🐂 (1)`|`SpeciesGroup🐂 (1)`|
-|`Vacations🛫 (1)`|`ZettleNotes🗄️ (2)`||
+|`review (1)`|`Setting⚙️ (1)`|`SmallerMOCS🗺️ (1)`|
+|`Sources📥/Books📚 (1)`|`Sources📥/movies🍿 (1)`|`Sources📥/Podcasts🎧 (1)`|
+|`Sources📥/Random🎲 (1)`|`Species🐂 (1)`|`SpeciesGroup🐂 (1)`|
+|`Task (2)`|`Vacations🛫 (1)`|`WorkAssignments🏢 (1)`|
+|`ZettleNotes🗄️ (3)`|||
 
 ### Template Files
 
-Total: 65
+Total: 64
 
 |Template 1|Template 2|Template 3|
 |---|---|---|
-|`3. Permanent notes/Zettelkasten/new concept template.md`|`Storage/__Templates/Article Template.md`|`Storage/__Templates/Cabin, Refugio, Camping etc stays Template.md`|
-|`Storage/__Templates/Geomorphologic Landform.md`|`Storage/__Templates/Parameter & Variable Template.md`|`6. Excali/Random Source Template 2024-09-17 17.19.58.excalidraw.md`|
-|`Random dump folder/Directory Template.md`|`Storage/__Templates/__Templates.md`|`Storage/__Templates/Application or tools Template.md`|
-|`Storage/__Templates/Art Template.md`|`Storage/__Templates/Building material Template.md`|`Storage/__Templates/Chemical element template.md`|
+|`3. Permanent notes/Zettelkasten/new concept template.md`|`Storage/__Templates/__Templates.md`|`Storage/__Templates/Application or tools Template.md`|
+|`Storage/__Templates/Art Template.md`|`Storage/__Templates/Article Template.md`|`Storage/__Templates/Building material Template.md`|
+|`Storage/__Templates/Cabin, Refugio, Camping etc stays Template.md`|`Storage/__Templates/Chemical element template.md`|`Storage/__Templates/Class Assignment.md`|
 |`Storage/__Templates/Companies Template.md`|`Storage/__Templates/Country template.md`|`Storage/__Templates/Course Template.md`|
-|`Storage/__Templates/Fieldworks template.md`|`Storage/__Templates/Games Template.md`|`Storage/__Templates/Hiking template.md`|
+|`Storage/__Templates/Daily.md`|`Storage/__Templates/Fieldworks template.md`|`Storage/__Templates/Games Template.md`|
+|`Storage/__Templates/Geomorphologic Landform.md`|`Storage/__Templates/Hikes not done Template.md`|`Storage/__Templates/Hiking template.md`|
 |`Storage/__Templates/Historical Event Template.md`|`Storage/__Templates/IcsMeetingNote Template.md`|`Storage/__Templates/Lecture note Template.md`|
-|`Storage/__Templates/Location Template.md`|`Storage/__Templates/Meeting general note template.md`|`Storage/__Templates/Meeting note Template.md`|
-|`Storage/__Templates/MOC Template.md`|`Storage/__Templates/Monthly Template.md`|`Storage/__Templates/Mountain Grouping template.md`|
-|`Storage/__Templates/Mountain Template.md`|`Storage/__Templates/New Template.md`|`Storage/__Templates/No Template.md`|
-|`Storage/__Templates/Obsidian Folder Template.md`|`Storage/__Templates/Overview note Template.md`|`Storage/__Templates/Periods of History template.md`|
-|`Storage/__Templates/Person Template.md`|`Storage/__Templates/Political party template.md`|`Storage/__Templates/Project Note Template.md`|
+|`Storage/__Templates/Location Template.md`|`Storage/__Templates/Main Task Template.md`|`Storage/__Templates/Meeting general note template.md`|
+|`Storage/__Templates/MOC Simple.md`|`Storage/__Templates/MOC Template.md`|`Storage/__Templates/Monthly Template.md`|
+|`Storage/__Templates/Mountain Grouping template.md`|`Storage/__Templates/Mountain Template.md`|`Storage/__Templates/Move all overdue inline task to today.md`|
+|`Storage/__Templates/Movie Template.md`|`Storage/__Templates/New Template.md`|`Storage/__Templates/No Template.md`|
+|`Storage/__Templates/Obsidian Folder Template.md`|`Storage/__Templates/Overview note Template.md`|`Storage/__Templates/Overview zettle template.md`|
+|`Storage/__Templates/Parameter & Variable Template.md`|`Storage/__Templates/Periods of History template.md`|`Storage/__Templates/Person template.md`|
+|`Storage/__Templates/Podcasts Template.md`|`Storage/__Templates/Political party template.md`|`Storage/__Templates/Project Plan Note Template.md`|
 |`Storage/__Templates/Project Template.md`|`Storage/__Templates/Quote Template.md`|`Storage/__Templates/Random note template.md`|
-|`Storage/__Templates/Recipe Template.md`|`Storage/__Templates/Settings Template.md`|`Storage/__Templates/Simple Assignment template.md`|
-|`Storage/__Templates/Sources/Book review Template.md`|`Storage/__Templates/Sources/Movie Template.md`|`Storage/__Templates/Sources/OneNote Template.md`|
-|`Storage/__Templates/Sources/Podcasts Template.md`|`Storage/__Templates/Sources/Random Source Template.md`|`Storage/__Templates/Sources/ZoteroNote Template.md`|
-|`Storage/__Templates/Species group template.md`|`Storage/__Templates/Species Template.md`|`Storage/__Templates/Task Template.md`|
-|`Storage/__Templates/TasksNotes template.md`|`Storage/__Templates/Template simple company.md`|`Storage/__Templates/Thematic Notes Project Template.md`|
-|`Storage/__Templates/Vacation Template.md`|`Storage/__Templates/Yearly Template.md`|`Storage/__Templates/Zettle Template.md`|
-|`Unsorted/Bug Template.md`|`Unsorted/Story template.md`||
+|`Storage/__Templates/Random Source Template.md`|`Storage/__Templates/Recipe Template.md`|`Storage/__Templates/Settings Template.md`|
+|`Storage/__Templates/Simple Assignment template.md`|`Storage/__Templates/Sources/Book review Template.md`|`Storage/__Templates/Sources/OneNote Template.md`|
+|`Storage/__Templates/Sources/ZoteroNote Template.md`|`Storage/__Templates/Species group template.md`|`Storage/__Templates/Species Template.md`|
+|`Storage/__Templates/Task Template.md`|`Storage/__Templates/TasksNotes template.md`|`Storage/__Templates/Template - My Own Collected Data Source.md`|
+|`Storage/__Templates/Template simple company.md`|`Storage/__Templates/Thematic Notes Project Template.md`|`Storage/__Templates/Vacation Template.md`|
+|`Storage/__Templates/Weekly.md`|`Storage/__Templates/Work Assignments.md`|`Storage/__Templates/Yearly template.md`|
+|`Storage/__Templates/Zettle Template.md`|||
 
 ---
 

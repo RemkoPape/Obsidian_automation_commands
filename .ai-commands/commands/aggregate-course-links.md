@@ -11,7 +11,7 @@
 
 This command identifies all notes associated with a course, extracts outgoing inline Obsidian wikilinks from those notes, and creates or updates one aggregation note with deduplicated links ranked by frequency.
 
-By default, this command writes to `Random dump folder/Course Study/` and only counts inline wikilinks in the form `[[...]]`.
+By default, this command writes to `3. Permanent notes/Courses/` and only counts inline wikilinks in the form `[[...]]`.
 
 ---
 
@@ -37,7 +37,7 @@ Default scan roots:
 - `2.ProjectNotes/`
 
 Default output folder:
-- `Random dump folder/Course Study/`
+- `3. Permanent notes/Courses/`
 
 ### STEP 2: Discover Associated Notes
 
@@ -109,7 +109,7 @@ Filtering step (apply after normalization, before final counting):
 ### STEP 5: Create or Update Aggregation Note
 
 Write output note to:
-- `Random dump folder/Course Study/{Course} - Outgoing Links Index.md`
+- `3. Permanent notes/Courses/{Course} - Outgoing Links Index.md`
 
 Use this structure:
 
@@ -177,7 +177,7 @@ Append to: toolkit/automation-log.md
 - Scanned {N} source notes
 - Counted {N} inline wikilink occurrences
 - Ranked {N} unique normalized link targets
-- Wrote aggregation note to [[Random dump folder/Course Study/{Course} - Outgoing Links Index]]
+- Wrote aggregation note to [[3. Permanent notes/Courses/{Course} - Outgoing Links Index]]
  - Excluded {M} administrative/file targets (preserved provenance separately)
  - Unresolved targets after exclusion: {U}
 **Scope:** Lectures + fieldwork + assignments (as selected)
@@ -189,7 +189,7 @@ Append to: toolkit/automation-log.md
 ✅ Aggregated course links for {Course}
 
 Output note:
-- Random dump folder/Course Study/{Course} - Outgoing Links Index.md
+- 3. Permanent notes/Courses/{Course} - Outgoing Links Index.md
 
 Summary:
 - Source notes scanned: {N}

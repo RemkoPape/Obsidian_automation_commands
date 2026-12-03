@@ -52,10 +52,11 @@ Life/
 ├── 6. Excali/
 ├── General Overview of Vault/
 ├── OneNote/
-├── Random dump folder/
+├── Inbox/                            # Default new-note location (replaces Unsorted/ + Random dump folder/, 2026-12-03)
+├── Private/                          # [PRIVATE] sensitive documents — never read or analyze
 ├── Settings/                         # [PRIVATE] see Safety and Privacy Rules
 ├── Storage/
-├── Unsorted/
+│   └── Documents/                    # Binary coursework, reports, admin files
 ├── copilot/                          # GitHub Copilot chat data & memory
 ├── AI toolkit/                       # Legacy quick-reference & template scratch space
 ├── toolkit/
@@ -200,6 +201,7 @@ Keep the property key on its own line and keep the linked value quoted inside th
 5. `3. Permanent notes/Zettelkasten/Personal information` or files containing ID / driver license / similar sensitive personal data
 6. `5. Calendar/` contents
 7. `3. Permanent notes/Important people/` contents
+8. `Private/` — entire folder (IDs, contracts, payslips, CVs, keys; formerly `Random dump folder/Sensitive/`; now also holds `Handy settings text or Keys for obsidian` and `Personal information`)
 8. Plugin session tokens and data files (e.g. Garmin Health Sync plugin data)
 
 ### Fail-safe for coding agents
@@ -221,7 +223,7 @@ When working with real file access (VS Code Copilot, Claude Code, scripts): if s
 
 ### Template location
 - `3. Permanent notes/Zettelkasten/`
-- Primary concept template: `3. Permanent notes/Zettelkasten/new concept template.md`
+- Primary concept template: `Storage/__Templates/Zettle Template.md`
 
 ### Tail block placement rule
 For generated concept notes, keep this block as the final part of the note:
